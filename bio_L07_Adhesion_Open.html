@@ -1,0 +1,267 @@
+<title>Dental Adhesion Open Questions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one calm column. Write first, reveal the model answer, tick the key points you covered. Same indigo and eosin palette as the multiple-choice banks. */
+:root{
+  --bg:#FAF6FA; --surface:#FFFFFF; --fg:#241B35; --muted:#6B5F7E; --line:#E4DBEA;
+  --hema:#3A2E8C; --hema-ink:#FFFFFF; --hema-soft:#ECE8F8; --eosin:#C42E79;
+  --ok:#17694A; --ok-bg:#E1F3EA; --bad:#A8231B; --bad-bg:#FBE6E3;
+  --f-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --f-body:'Public Sans',system-ui,-apple-system,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#130F1D; --surface:#1D1830; --fg:#EEE9F7; --muted:#A79BBD; --line:#352C4E;
+    --hema:#A99BFF; --hema-ink:#150F2E; --hema-soft:#2A2350; --eosin:#F26CA9;
+    --ok:#5CD6A0; --ok-bg:#123628; --bad:#FF8A80; --bad-bg:#3A1A1E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#130F1D; --surface:#1D1830; --fg:#EEE9F7; --muted:#A79BBD; --line:#352C4E;
+  --hema:#A99BFF; --hema-ink:#150F2E; --hema-soft:#2A2350; --eosin:#F26CA9;
+  --ok:#5CD6A0; --ok-bg:#123628; --bad:#FF8A80; --bad-bg:#3A1A1E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg); font:16px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:20px 56px;
+}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6.4vw,42px);line-height:1.08;letter-spacing:-.01em;margin:6px 0 10px}
+h2{font-size:clamp(19px,4.4vw,24px);line-height:1.3;font-weight:600}
+h3{font-size:15px;font-weight:600}
+p{margin:0}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--eosin)}
+.lead{color:var(--muted);max-width:60ch}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--eosin);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:22px 0 26px;padding:0;list-style:none}
+.steps li{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--hema);border-radius:8px;padding:8px 10px;min-width:0}
+.steps li:nth-child(2){border-top-color:color-mix(in srgb,var(--hema) 65%,var(--line))}
+.steps li:nth-child(3){border-top-color:var(--eosin)}
+.steps b{display:block;font-family:var(--f-display);font-size:15px}
+.steps span{font-size:13px;color:var(--muted)}
+.sec-title{margin:26px 0 10px;font:500 12px var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.scopes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.scope{display:block;position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;min-width:0}
+.scope input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.scope:has(input:checked){border-color:var(--hema);background:var(--hema-soft)}
+.scope:has(input:focus-visible){outline:3px solid var(--eosin);outline-offset:2px}
+.scope:has(input:disabled){opacity:.5;cursor:not-allowed}
+.sc-name{display:block;font-weight:600;line-height:1.3}
+.sc-meta{display:block;font-size:13px;color:var(--muted);margin:2px 0 7px}
+.meter{display:block;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--hema);border-radius:3px}
+.meter i.low{background:var(--eosin)}
+.opt-line{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px}
+.opt-line input{width:18px;height:18px;accent-color:var(--hema)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--hema);background:var(--hema);color:var(--hema-ink);border-radius:11px;padding:12px 20px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--hema)}
+.btn.small{padding:8px 13px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.between{justify-content:space-between}
+.start{margin-top:24px}
+.linkish{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-size:14px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tag{font:500 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tag b{color:var(--eosin);font-weight:500}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--hema);transition:width .25s}
+.qtext{margin-bottom:16px}
+textarea{display:block;width:100%;min-height:170px;resize:vertical;font:inherit;line-height:1.5;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea:focus-visible{border-color:var(--hema)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.foot{margin-top:18px}
+.model{margin-top:20px;background:var(--hema-soft);border:1.5px solid var(--hema);border-radius:14px;padding:16px 18px;display:grid;gap:8px}
+.model .lab{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--eosin)}
+.pts{margin-top:16px;display:grid;gap:8px}
+.pt{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;line-height:1.45}
+.pt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ok)}
+.pt:has(input:checked){border-color:var(--ok);background:var(--ok-bg)}
+.pt:has(input:focus-visible){outline:3px solid var(--eosin);outline-offset:2px}
+.sc-line{margin-top:12px;font:500 14px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.big{font-family:var(--f-display);font-size:clamp(54px,16vw,88px);line-height:1;font-weight:700;color:var(--hema);font-variant-numeric:tabular-nums}
+.big small{font-size:.4em;color:var(--muted);font-weight:600}
+.breakdown{display:grid;gap:10px;margin-top:6px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.brow .meter{grid-column:1/-1;height:7px}
+.num{font:500 13px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.rev{display:grid;gap:12px;margin-top:12px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+.item .q{font-weight:600}
+.item .ex{font-size:14.5px;color:var(--muted)}
+.item .miss b{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+
+<script>
+const SECS=[
+ {k:'A',n:'Lesson 7 · Principles of adhesion'},
+ {k:'B',n:'Lesson 7 · Adhesion to enamel'},
+ {k:'C',n:'Lesson 7 · Adhesion to dentine'},
+ {k:'D',n:'Lesson 7 · Adhesive systems and generations'},
+ {k:'E',n:'Lesson 7 · Bonding between materials'}
+];
+
+/* open */
+const RAW=[
+['A',"Define cohesion and adhesion and list the types of adhesion.","Cohesion is the molecular attraction between molecules or atoms of the same species, for example composite resin to composite resin. Adhesion is the attraction between two contacting surfaces of different species, for example adhesive to dental tissue. Adhesion can be chemical, mechanical or a combination of both.",["Cohesion: same species","Adhesion: two different species in contact","Chemical","Mechanical, or a combination of both"]],
+['A',"Describe chemical adhesion and the types of interatomic bonds involved.","Chemical adhesion relies on primary interatomic bonds, which are strong and stable, and on secondary bonds, which are weaker and do not share electrons. Secondary bonds are hydrogen bonds, between an H with partial positive charge and an electronegative atom (mainly O or N), and van der Waals forces, between permanent or temporary dipoles. They act over very short distances and contribute to adhesion and cohesion.",["Primary bonds: strong and stable","Secondary bonds: weaker, no electron sharing","Hydrogen bonds (H δ+ with O or N)","Van der Waals forces, very short distance"]],
+['A',"Explain mechanical adhesion step by step.","Mechanical adhesion is retention due to micro-irregularities on the tooth surface. First the surface is conditioned with an etching acid that removes the smear layer and demineralises. Then microporosity is created, exposing the collagen network. The adhesive penetrates the microporosities and, once polymerised, forms resin tags that give micromechanical retention.",["Conditioning with etching acid","Creation of microporosity","Adhesive penetration","Resin tags and micromechanical retention"]],
+['A',"Explain wetting and the role of the contact angle in adhesion.","The adhesive must wet the solid surface to bring molecules into close proximity, so the key is a small contact angle. Wettability improves when the angle is less than 90°. It depends on a high surface energy of the solid and a low one of the liquid, and on the cleanliness of the surface. If wettability is low, wetting agents may be added.",["Liquid must wet the solid","Small contact angle, less than 90°","High surface energy of solid, low of liquid; clean surface","Wetting agents if wettability is low"]],
+['A',"List the requirements of a dental adhesive.","An adhesive needs suitable surface tension, low viscosity for fluidity and hydrophilicity to act in moisture. It must react with calcium and collagen, bond chemically to tooth structure and polymerise in the presence of oxygen and water. It needs high cohesive and adhesive strength, a low modulus of elasticity with high resistance to permanent deformation, insolubility in water, acid resistance, fluoride release (cariostatic), biocompatibility and easy handling.",["Suitable surface tension, low viscosity, hydrophilicity","Reacts with calcium and collagen","High cohesive and adhesive strength, low modulus of elasticity","Insoluble, acid-resistant, cariostatic, biocompatible"]],
+['B',"Describe the structure of enamel and the effect of acid etching on it.","Enamel has a high inorganic mineral content and is hydrophobic, with a prismatic structure that varies by area. Etching decalcifies the interprismatic material, creating micro-spaces and microporosities in an uneven pattern. This increases the surface area for adhesion.",["High mineral content, hydrophobic, prismatic","Decalcification of interprismatic material","Micro-spaces and microporosities","Greater surface area for adhesion"]],
+['B',"Describe the acid etching technique for enamel.","Buonocore described the technique in 1955. The most effective acid is 35-37% phosphoric acid, applied to the enamel for 15-30 seconds and then rinsed thoroughly with water. It is supplied as a gel in a syringe for precise application. Other acids are 2.5% nitric, 10% maleic (lower bond strength), 10% pyruvic, 20% polyacrylic and 1.5-3.5% oxalic acid.",["Buonocore, 1955","35-37% phosphoric acid","15-30 seconds, then rinse","Other acids, maleic gives lower bond strength"]],
+['B',"Describe the three acid-etching patterns of enamel.","Type I shows dissolution of the prism core, giving a honeycomb-like appearance. Type II shows dissolution of the prism periphery, giving a cobblestone-like appearance. Type III shows no identifiable structure.",["Type I: prism core dissolved, honeycomb","Type II: periphery dissolved, cobblestone","Type III: no identifiable structure"]],
+['B',"Explain the adhesion systems that can be used on enamel.","On etched enamel, resin tags give micromechanical retention, using relatively hydrophobic resins (Bis-GMA, UDMA) because enamel is highly mineralised and can be kept dry. Etch-and-rinse systems use phosphoric acid as a separate rinsed step, in 3 steps (acid, primer, adhesive) or 2 steps (acid, primer plus adhesive). Self-etching systems use acid-reactive resins and are usually less intense. Universal adhesives can be used in total-etch, selective-enamel-etch or self-etch mode.",["Resin tags, hydrophobic Bis-GMA and UDMA","Etch-and-rinse: 3-step and 2-step","Self-etching: acidic resins, less intense","Universal: ER, SEE or SE"]],
+['B',"List the problems that can compromise adhesion to enamel.","Problems include insufficient enamel preparation, with excessive or insufficient etching or rinsing, and contamination of the enamel surface. Incorrect handling or application of the adhesive also compromises the bond, as do different CTE of enamel and adhesive and dimensional changes of the adhesive during polymerisation.",["Excessive or insufficient etching or rinsing","Contamination of the surface","Incorrect handling or application of the adhesive","Different CTE and polymerisation changes"]],
+['C',"Describe the structure of dentine that makes adhesion complex, including the smear layer and collagen network.","Dentine is organic and hydrophilic, with a tubular structure and a collagen network that vary with factors such as proximity to the pulp and caries. The smear layer is a strongly adherent layer about 20 µm thick of debris, saliva and bacteria covering cut dentine (dentin sludge), which must be modified or removed. Beneath it the interfibrillar space of the collagen is 15-20 µm, and it must not collapse, for example by over-drying.",["Organic, hydrophilic, tubular","Smear layer about 20 µm: debris, saliva, bacteria","Collagen interfibrillar space 15-20 µm","Over-drying collapses the space"]],
+['C',"What is the hybrid layer and how does it provide retention?","The hybrid layer, or interdiffusion zone, discovered by Nakabayashi in 1982, is the interface where the adhesive resin diffuses into the tooth and polymerises, giving effective bonding. Retention comes from interlocking with the collagen fibres of intratubular dentine, with the outer 2-5 micrometres of peritubular dentine and with lateral branches of the tubules.",["Interdiffusion zone, Nakabayashi 1982","Resin diffuses into the tooth and polymerises","Interlocking with intratubular collagen fibres","Peritubular dentine and lateral branches"]],
+['C',"Describe the three stages of bonding to dentine.","Conditioning modifies or removes the smear layer, opens the tubules and exposes the collagen network. Priming uses bifunctional primers such as HEMA to bond hydrophobic resin to hydrophilic dentine. Bonding forms a polymerised resin layer joining primed dentine and composite through micromechanical retention and, with functional monomers such as 10-MDP, chemical interaction.",["Conditioning: modify or remove smear layer, expose collagen","Priming: bifunctional primers, HEMA","Bonding: polymerised resin layer","Micromechanical and, with 10-MDP, chemical"]],
+['C',"Compare weak and strong acids in dentine conditioning, and total, selective and self-etching.","Weak acids such as maleic acid modify or permeabilise the smear layer, whereas strong acids such as orthophosphoric acid, citric acid and EDTA remove it. In total etching, enamel and dentine are conditioned with phosphoric acid. In selective etching only enamel is etched and dentine is NOT etched. In self-etching the conditioning step is omitted, although enamel may be selectively etched if the product allows it.",["Weak acids (maleic) modify the smear layer","Strong acids remove it (phosphoric, citric, EDTA)","Total etching: enamel and dentine","Selective etching: no dentine etch; self-etching omits conditioning"]],
+['D',"Describe the generations of dentine adhesives.","1st generation: early chemical bonding with weak, unstable ionic bonds of phosphate monomers with Ca. 2nd: phosphated resins. 3rd: partial modification of the smear layer with dentine conditioning. 4th: 3-step etch-and-rinse (acid, primer, adhesive). 5th: 2-step etch-and-rinse. 6th: 2-step self-etch. 7th: 1-step self-etch (all-in-one). Universal or multimode adhesives are now preferred to the term 8th generation.",["1st-3rd: early chemical bonding to smear layer modification","4th: 3-step etch-and-rinse; 5th: 2-step","6th: 2-step self-etch; 7th: 1-step all-in-one","Universal or multimode"]],
+['D',"Compare self-etching and universal adhesives.","Self-etching adhesives contain resins with acidic groups that dissolve the smear layer, decalcify dentine and prime the collagen, with the acidity neutralised by calcium. They are applied to the dry cavity, not rinsed, and light cured. Universal adhesives are multi-mode: they can be used in total etching, selective enamel etching or self-etch mode, in one bottle and a single step. They may contain 10-MDP, but that alone does not make them universal.",["Self-etch: acidic groups, no rinse, light cure","Acidity neutralised by calcium","Universal: multi-mode (total, selective, self-etch)","10-MDP alone does not make it universal"]],
+['E',"Describe the treatments of the metal surface for bonding metal to resin.","Mechanical treatments create microretentions: beads and macroretentions made on the wax pattern, large perforations in RPD frameworks, electrolytic acid etching in a bath with an electric current, and sandblasting with aluminium oxide or silica. Chemical treatments impregnate the surface with a layer of silicate (Silicoater) or tin oxide (OVS), followed by silanisation, or use bifunctional adhesives with opacity. Silane is bifunctional: it bonds to Si and to the methacrylate in the resin.",["Retentions: beads, perforations","Electrolytic etching and sandblasting (aluminium oxide, silica)","Silicate or tin oxide layer, then silanisation","Silane is bifunctional (Si and methacrylate)"]],
+['E',"Describe how a ceramic restoration is bonded to a tooth.","The inner ceramic surface is made retentive with hydrofluoric acid, rinsed and dried, or by sandblasting. It is silanised for one minute and air-dried, then adhesive is applied and the resin cement placed. The cement is light-curing for veneers, or dual-cure where light access is limited, such as inlays. The tooth is treated with the full adhesive system, usually 35-37% phosphoric acid, rinse, dry and light-cured adhesive.",["Hydrofluoric acid or sandblasting","Silane for 1 minute, air-dried","Adhesive, then light or dual-cure resin cement","Tooth: 35-37% phosphoric acid and adhesive"]],
+['E',"Explain metal-ceramic bonding and resin-to-resin bonding.","The metal-ceramic bond is formed between the oxide layer on the metal surface and the silica in the first opaque ceramic layer (opaquer), and the ceramic also compresses the metal as it contracts during firing. Resin-to-resin bonding is immediate between composite layers because of the oxygen-inhibited layer. Delayed bonding to an old composite follows a protocol: roughen the surface with a diamond bur or Al2O3 sandblasting, clean, apply silane if needed, apply the adhesive, add new composite and light-cure.",["Metal oxide layer with silica of the opaquer","Compression by the contracting ceramic","Immediate resin bond via the oxygen-inhibited layer","Delayed: roughen, clean, silane, adhesive, new composite"]]
+];
+
+</script>
+<script>
+(function(){
+'use strict';
+const KEY='bio-L07-open-v1';
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let store={ans:{},pts:{}};
+try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&o.ans&&o.pts)store=o}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+const QS=RAW.map((r,i)=>({id:i+1,s:r[0],q:r[1],m:r[2],p:r[3]}));
+const secName=k=>(SECS.find(s=>s.k===k)||{}).n||k;
+const got=q=>(store.pts[q.id]||[]).filter(Boolean).length;
+const seen=q=>Array.isArray(store.pts[q.id]);
+const pct=q=>Math.round(got(q)/q.p.length*100);
+const weakList=()=>QS.filter(q=>seen(q)&&pct(q)<70);
+let scope='all',shuffle=false,S=null,resetAsk=false;
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pool(sc){if(sc==='all')return QS.slice();if(sc==='weak')return weakList();return QS.filter(q=>q.s===sc)}
+
+function home(){
+ S=null;
+ const weak=weakList().length;
+ if(scope==='weak'&&!weak)scope='all';
+ const done=QS.filter(seen).length;
+ const rows=[{k:'all',n:'All sections'}].concat(SECS).map(s=>{
+  const p=pool(s.k),d=p.filter(seen).length;
+  const sum=p.filter(seen).reduce((a,q)=>a+pct(q),0),avg=d?Math.round(sum/d):0;
+  return `<label class="scope"><input type="radio" name="scope" value="${s.k}" ${scope===s.k?'checked':''}><span class="sc-name">${esc(s.n)}</span><span class="sc-meta">${p.length} questions · ${d} answered${d?` · ${avg}% of key points`:''}</span><span class="meter"><i style="width:${Math.round(d/p.length*100)}%"></i></span></label>`;
+ }).join('')+`<label class="scope"><input type="radio" name="scope" value="weak" ${scope==='weak'?'checked':''} ${weak?'':'disabled'}><span class="sc-name">To review</span><span class="sc-meta">${weak?weak+' questions below 70% of key points':'Nothing to review yet'}</span><span class="meter"><i class="low" style="width:${weak?Math.round(weak/QS.length*100):0}%"></i></span></label>`;
+ app.innerHTML=`
+ <p class="eyebrow">Dental Biomaterials · Lesson 7</p>
+ <h1>Dental Adhesion Open Questions</h1>
+ <p class="lead">${QS.length} open questions on the slides on adhesion to enamel and dentine, adhesive generations, self-etch and universal adhesives, and bonding between materials. You write the answer, then compare it with the model answer and tick the key points you covered.</p>
+ <ol class="steps"><li><b>Write</b><span>Answer in your own words, in English.</span></li><li><b>Compare</b><span>Read the model answer.</span></li><li><b>Tick</b><span>Mark each key point you gave.</span></li></ol>
+ <p class="cap" style="font-size:13px;color:var(--muted)">${done} of ${QS.length} questions answered so far. Your drafts and ticks stay on this device.</p>
+ <p class="sec-title">Scope</p>
+ <div class="scopes">${rows}</div>
+ <label class="opt-line" for="shuf"><input type="checkbox" id="shuf" ${shuffle?'checked':''}>Shuffle the order of the questions</label>
+ <div class="start row between">
+  <button type="button" class="btn" data-a="start">Start</button>
+  ${resetAsk?`<span class="row"><span class="tag">Erase answers and ticks?</span><button type="button" class="btn ghost small" data-a="reset-yes">Erase</button><button type="button" class="btn ghost small" data-a="reset-no">Keep</button></span>`:`<button type="button" class="linkish" data-a="reset">Reset progress</button>`}
+ </div>`;
+}
+
+function start(){
+ const p=pool(scope);if(!p.length)return;
+ S={list:(shuffle?shuf(p):p).map(q=>q.id),i:0,shown:{}};
+ question();
+}
+function cur(){return QS[S.list[S.i]-1]}
+
+function question(){
+ const q=cur(),n=S.list.length,shown=!!S.shown[q.id];
+ if(!Array.isArray(store.pts[q.id])&&shown)store.pts[q.id]=q.p.map(()=>false);
+ const ticks=store.pts[q.id]||[];
+ const g=ticks.filter(Boolean).length;
+ app.innerHTML=`
+ <div class="topbar"><span class="tag"><b>${esc(secName(q.s))}</b></span><span class="tag">Question ${S.i+1} of ${n}</span></div>
+ <div class="bar" aria-hidden="true"><i style="width:${Math.round(S.i/n*100)}%"></i></div>
+ <h2 class="qtext" id="qh">${esc(q.q)}</h2>
+ <label for="ans" class="tag">Your answer</label>
+ <textarea id="ans" aria-describedby="qh" placeholder="Write your answer here before looking at the model answer.">${esc(store.ans[q.id]||'')}</textarea>
+ <p class="hint">Saved on this device as you type.</p>
+ ${shown?`
+ <div class="model"><span class="lab">Model answer</span><p>${esc(q.m)}</p></div>
+ <div class="pts" role="group" aria-label="Key points">${q.p.map((t,i)=>`<label class="pt"><input type="checkbox" data-pt="${i}" ${ticks[i]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>
+ <p class="sc-line" id="scl">${g} of ${q.p.length} key points covered</p>`:''}
+ <div class="foot row between">
+  <span class="row">
+   <button type="button" class="btn ghost" data-a="prev" ${S.i?'':'disabled'}>Previous</button>
+   ${shown?`<button type="button" class="btn" data-a="next">${S.i===n-1?'Finish':'Next question'}</button>`:`<button type="button" class="btn" data-a="show">Show model answer</button>`}
+  </span>
+  <button type="button" class="linkish" data-a="quit">Back to start</button>
+ </div>`;
+}
+
+function results(){
+ const L=S.list.map(id=>QS[id-1]).filter(seen);
+ const tot=L.reduce((a,q)=>a+q.p.length,0),gt=L.reduce((a,q)=>a+got(q),0);
+ const p=tot?Math.round(gt/tot*100):0;
+ const secs=SECS.map(s=>{const l=L.filter(q=>q.s===s.k);if(!l.length)return '';const a=l.reduce((x,q)=>x+got(q),0),b=l.reduce((x,q)=>x+q.p.length,0),r=Math.round(a/b*100);
+  return `<div class="brow"><span>${esc(s.n)}</span><span class="num">${a}/${b} · ${r}%</span><span class="meter"><i class="${r<70?'low':''}" style="width:${r}%"></i></span></div>`}).join('');
+ const weak=L.filter(q=>pct(q)<70);
+ app.innerHTML=`
+ <p class="eyebrow">Session finished</p>
+ <div class="big">${p}<small>%</small></div>
+ <p class="lead">${gt} of ${tot} key points covered across ${L.length} answered question${L.length===1?'':'s'}.</p>
+ <p class="sec-title">By section</p>
+ <div class="breakdown">${secs||'<p class="lead">No question was answered in this session.</p>'}</div>
+ <p class="sec-title">${weak.length?'To review ('+weak.length+')':'Nothing below 70%'}</p>
+ <div class="rev">${weak.map(q=>{const t=store.pts[q.id]||[];return `<div class="item"><p class="q">${esc(q.q)}</p><p class="miss"><b>Missed:</b> ${q.p.filter((_,i)=>!t[i]).map(esc).join(' · ')||'none'}</p><p class="ex">${esc(q.m)}</p></div>`}).join('')}</div>
+ <div class="start row">
+  ${weakList().length?`<button type="button" class="btn" data-a="review">Redo the questions to review</button>`:''}
+  <button type="button" class="btn ghost" data-a="quit">Back to start</button>
+ </div>`;
+}
+
+app.addEventListener('input',e=>{
+ if(e.target.id==='ans'&&S){store.ans[cur().id]=e.target.value;save()}
+});
+app.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.name==='scope'){scope=t.value;return}
+ if(t.id==='shuf'){shuffle=t.checked;return}
+ if(t.dataset&&t.dataset.pt!==undefined&&S){
+  const q=cur();if(!Array.isArray(store.pts[q.id]))store.pts[q.id]=q.p.map(()=>false);
+  store.pts[q.id][+t.dataset.pt]=t.checked;save();
+  const g=got(q);const el=$('#scl');if(el)el.textContent=`${g} of ${q.p.length} key points covered`;
+ }
+});
+app.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a;
+ if(a==='start')start();
+ else if(a==='show'){const q=cur();S.shown[q.id]=true;if(!Array.isArray(store.pts[q.id]))store.pts[q.id]=q.p.map(()=>false);save();question();$('#ans').scrollIntoView&&0}
+ else if(a==='next'){if(S.i===S.list.length-1)results();else{S.i++;question();window.scrollTo(0,0)}}
+ else if(a==='prev'){if(S.i>0){S.i--;question();window.scrollTo(0,0)}}
+ else if(a==='quit')home();
+ else if(a==='review'){scope='weak';start();window.scrollTo(0,0)}
+ else if(a==='reset'){resetAsk=true;home()}
+ else if(a==='reset-no'){resetAsk=false;home()}
+ else if(a==='reset-yes'){store={ans:{},pts:{}};save();resetAsk=false;scope='all';home()}
+});
+home();
+})();
+
+</script>
