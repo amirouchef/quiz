@@ -1,0 +1,670 @@
+<title>Health Care Unit 1 Question Bank</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one calm column, like a stained-slide study sheet. Hematoxylin indigo for structure, eosin pink for emphasis. */
+:root{
+  --bg:#FAF6FA; --surface:#FFFFFF; --fg:#241B35; --muted:#6B5F7E; --line:#E4DBEA;
+  --hema:#3A2E8C; --hema-ink:#FFFFFF; --hema-soft:#ECE8F8; --eosin:#C42E79;
+  --ok:#17694A; --ok-bg:#E1F3EA; --bad:#A8231B; --bad-bg:#FBE6E3;
+  --f-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --f-body:'Public Sans',system-ui,-apple-system,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#130F1D; --surface:#1D1830; --fg:#EEE9F7; --muted:#A79BBD; --line:#352C4E;
+    --hema:#A99BFF; --hema-ink:#150F2E; --hema-soft:#2A2350; --eosin:#F26CA9;
+    --ok:#5CD6A0; --ok-bg:#123628; --bad:#FF8A80; --bad-bg:#3A1A1E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#130F1D; --surface:#1D1830; --fg:#EEE9F7; --muted:#A79BBD; --line:#352C4E;
+  --hema:#A99BFF; --hema-ink:#150F2E; --hema-soft:#2A2350; --eosin:#F26CA9;
+  --ok:#5CD6A0; --ok-bg:#123628; --bad:#FF8A80; --bad-bg:#3A1A1E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg); font:16px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:20px 56px;
+}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6.4vw,42px);line-height:1.08;letter-spacing:-.01em;margin:6px 0 10px}
+h2{font-size:clamp(19px,4.4vw,24px);line-height:1.3;font-weight:600}
+h3{font-size:15px;font-weight:600}
+p{margin:0}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--eosin)}
+.lead{color:var(--muted);max-width:60ch}
+.mono{font-family:var(--f-mono)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--eosin);outline-offset:2px}
+
+/* stage ribbon */
+.ribbon{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:22px 0 6px}
+.ribbon div{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--hema);border-radius:8px;padding:8px 10px;min-width:0}
+.ribbon div:nth-child(1){border-top-color:color-mix(in srgb,var(--hema) 40%,var(--line))}
+.ribbon div:nth-child(2){border-top-color:color-mix(in srgb,var(--hema) 55%,var(--line))}
+.ribbon div:nth-child(3){border-top-color:color-mix(in srgb,var(--hema) 72%,var(--line))}
+.ribbon div:nth-child(5){border-top-color:var(--eosin)}
+.ribbon b{display:block;font-family:var(--f-display);font-size:15px}
+.ribbon span{font:500 12px var(--f-mono);color:var(--muted)}
+.cap{font-size:13px;color:var(--muted);margin-bottom:26px}
+
+.sec-title{margin:26px 0 10px;font:500 12px var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--hema-soft);padding:5px;border-radius:12px}
+.seg button{border:0;background:transparent;padding:10px 8px;border-radius:9px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--hema);color:var(--hema-ink)}
+.mode-note{margin-top:10px;color:var(--muted);font-size:14.5px;min-height:2.9em}
+
+.scopes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.scope{display:block;position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;min-width:0}
+.scope input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.scope:has(input:checked){border-color:var(--hema);background:var(--hema-soft)}
+.scope:has(input:focus-visible){outline:3px solid var(--eosin);outline-offset:2px}
+.scope:has(input:disabled){opacity:.5;cursor:not-allowed}
+.sc-name{display:block;font-weight:600;line-height:1.3}
+.sc-meta{display:block;font-size:13px;color:var(--muted);margin:2px 0 7px}
+.meter{display:block;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--hema);border-radius:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--hema);background:var(--hema);color:var(--hema-ink);border-radius:11px;padding:12px 20px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--hema)}
+.btn.small{padding:8px 13px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.flagged{border-color:var(--eosin);color:var(--eosin)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.between{justify-content:space-between}
+.start{margin-top:24px}
+.linkish{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-size:14px}
+
+/* quiz */
+.topbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tag{font:500 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tag b{color:var(--eosin);font-weight:500}
+.clock{font:500 15px var(--f-mono);font-variant-numeric:tabular-nums}
+.score{font:500 14px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--hema);transition:width .25s}
+.qtext{margin-bottom:18px}
+.lvl{display:inline-block;margin-top:8px;font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:2px 9px}
+.opts{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.opt{width:100%;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.45}
+.opt:hover:not([disabled]){border-color:var(--hema)}
+.opt .l{font:500 13px var(--f-mono);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);color:var(--muted)}
+.opt.sel{border-color:var(--hema);background:var(--hema-soft)}
+.opt.sel .l{background:var(--hema);color:var(--hema-ink);border-color:var(--hema)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .l{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad .l{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.opt.dim{opacity:.62}
+.opt[disabled]{cursor:default}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.fb.good{background:var(--ok-bg)}
+.fb.miss{background:var(--bad-bg)}
+.fb strong{font-family:var(--f-display);font-size:17px}
+.fb.good strong{color:var(--ok)}
+.fb.miss strong{color:var(--bad)}
+.foot{margin-top:22px}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.nav button{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);font:500 12px var(--f-mono);font-variant-numeric:tabular-nums;padding:0}
+.nav button.a{background:var(--hema-soft);border-color:var(--hema)}
+.nav button.f{border-color:var(--eosin);box-shadow:inset 0 -3px 0 var(--eosin)}
+.nav button.c{background:var(--hema);color:var(--hema-ink);border-color:var(--hema)}
+.warn{margin-top:16px;background:var(--hema-soft);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+
+/* results */
+.big{font-family:var(--f-display);font-size:clamp(54px,16vw,88px);line-height:1;font-weight:700;color:var(--hema);font-variant-numeric:tabular-nums}
+.big small{font-size:.4em;color:var(--muted);font-weight:600}
+.breakdown{display:grid;gap:10px;margin-top:6px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.brow .meter{grid-column:1/-1;height:7px}
+.brow .meter i.low{background:var(--eosin)}
+.num{font:500 13px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.rev{display:grid;gap:12px;margin-top:12px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+.item .q{font-weight:600}
+.item .yours,.item .right{font-size:15px}
+.item .yours b{color:var(--bad)}
+.item .right b{color:var(--ok)}
+.item .ex{font-size:14.5px;color:var(--muted)}
+
+/* flashcards */
+.card{display:block;width:100%;min-height:260px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:24px 22px;position:relative}
+.card.back{background:var(--hema-soft);border-color:var(--hema)}
+.card .side{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--eosin);margin-bottom:12px;display:block}
+.card .ans{font-family:var(--f-display);font-size:clamp(19px,4.6vw,24px);line-height:1.3;font-weight:600;display:block;margin-bottom:12px}
+.card .ex{color:var(--muted);display:block}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+
+
+<script>
+const SECS=[
+ {k:'A',n:'Lesson 1.1 · Healthcare, systems and levels of care'},
+ {k:'B',n:'Lesson 1.1 · Evidence-based dentistry and the 5 A\'s'},
+ {k:'C',n:'Lesson 1.1 · Bioethics and informed consent'},
+ {k:'D',n:'Lesson 1.2 · Prevention'},
+ {k:'E',n:'Lesson 1.2 · Prognosis and therapeutic plan'},
+ {k:'F',n:'Lesson 1.3 · Clinical history and anamnesis basics'},
+ {k:'G',n:'Lesson 1.3 · Anamnesis components, SOCRATES and review by systems'},
+ {k:'H',n:'Lesson 1.3 · Clinical examination and vital signs'},
+ {k:'I',n:'Lesson 1.4 · Role of complementary tests, sensitivity and specificity'},
+ {k:'J',n:'Lesson 1.4 · Basic blood tests'},
+ {k:'K',n:'Lesson 1.4 · Urine tests'},
+ {k:'L',n:'Lesson 1.4 · Microbiology and anatomic pathology'},
+ {k:'M',n:'Lesson 1.4 · ECG, CSF, endoscopy, catheterization'},
+ {k:'N',n:'Lesson 1.4 · Plain X-ray and dental radiography'},
+ {k:'O',n:'Lesson 1.4 · CT, CBCT, MRI, PET, scintigraphy, ultrasound and others'},
+ {k:'P',n:'Lesson 1.5 · Dental history, extraoral and intraoral examination'},
+ {k:'Q',n:'Lesson 1.5 · Surgical risk and ASA classification'},
+ {k:'R',n:'Lesson 1.5 · Healthcare priority assessment'}
+];
+
+const RAW=[
+["A","Healthcare is defined as the services and activities aimed at:","Promoting, protecting and restoring health","Diagnosing and curing only established diseases","Financing hospitals and insurance companies","Training professionals in public institutions","Slide: healthcare comprises services and activities aimed at promoting, protecting and restoring health.",1],
+["A","Direct, individualized patient care (prevention, diagnosis, treatment and follow-up) is called:","Clinical practice","Health promotion","Population-based prevention","Healthcare management and coordination","Clinical practice = direct, individualized patient care.",1],
+["A","Education and interventions that improve healthy habits and behaviours are part of:","Health promotion","Public health surveillance","Healthcare management","Tertiary care","Health promotion = education and interventions aimed at improving healthy habits and behaviours.",1],
+["A","Screening programmes and vaccination are examples of:","Population-based prevention","Clinical practice with a single patient","Healthcare management and coordination","Evidence-based appraisal of studies","Population-based prevention targets groups or populations: screening programmes, vaccination and similar interventions.",1],
+["A","Monitoring and control of diseases and health risks affecting the population is:","Public health and epidemiological surveillance","Clinical practice, which means direct and individualized care of one patient","Health promotion in schools and workplaces","Organization of resources for a hospital","Slide: public health and epidemiological surveillance.",2],
+["A","Which four elements form a healthcare system?","Institutions, professionals, resources and services","Patients, families, insurers and pharmacies","Hospitals, laboratories, schools and companies","Diagnosis, treatment, prevention and follow-up","An organized system of institutions, healthcare professionals, resources and services meets the health needs of a population.",1],
+["A","A public healthcare system is characterized by:","Mainly public funding and a central role of public administration","Mainly private payments and insurance coverage, with a minor role of the state","A combination of funding that varies by country","Care provided only by private organizations","Public model: mainly public funds; public administration plays a central role in organization and regulation.",1],
+["A","Which countries are given as examples of the public model?","United Kingdom, Italy and Spain","United States, France and Japan","France, Japan and Italy","Spain, Japan and the United States","Slide: public = UK, Italy, Spain; private = United States; mixed = France, Japan.",1],
+["A","In a private healthcare system, access to care depends mainly on:","Insurance coverage or direct payment","The place of residence of the patient","The level of care of the nearest centre","The decision of public administration","Private model: mainly funded by private payments and/or insurance; access depends on coverage or direct payment.",1],
+["A","France and Japan are cited as examples of which model?","Mixed","Public","Private","Tertiary","The mixed model combines public and private funding and provision; the role of each sector varies by country.",1],
+["A","The classification of a country as public, private or mixed refers to:","The predominant model of funding, organization and provision","The exclusive model of funding used in that country","The number of hospitals per inhabitant of the country","The level of care reached by its population","Slide: most systems combine public and private elements; the classification refers to the predominant model.",2],
+["A","Which level of care is the usual first point of contact with the system?","Primary care","Secondary care","Tertiary care","Specialist referral care","Primary care: first contact, health promotion, prevention, diagnosis and treatment of common conditions. Examples: GP, primary care centre, paediatrics.",1],
+["A","Secondary care is usually reached:","Following referral from primary care","As the first point of contact of any patient","Only for organ transplantation","Only through emergency departments","Secondary care = specialist care, usually after referral from primary care (cardiology, dermatology, oral and maxillofacial surgery).",1],
+["A","Organ transplantation and complex neurosurgery are examples of:","Tertiary care","Primary care","Secondary care","Health promotion","Tertiary care: highly specialized and complex care that requires advanced resources and technology.",1],
+["A","Where does most routine dental care fit among the levels of care?","Primary care, with complex cases referred to specialist levels","Tertiary care, because it requires advanced technology and resources","Secondary care, because it is always done by specialists","It does not belong to any level of care","Slide: much of routine dental care can be considered primary care; more complex cases are referred.",2],
+["B","Evidence-Based Medicine (EBM) is the use of:","Current best evidence in decisions about the care of the individual patient","The personal experience of the senior clinician in all decisions","The opinion of a panel of experts without any research data","The most recent article published in a well-known journal","Sackett's definition: conscientious, explicit and judicious use of current best evidence in decisions about the individual patient.",1],
+["B","The EBM methodologies were established by the team of:","McMaster University led by Sackett and Guyatt","Harvard Medical School led by David Sackett and Gordon Guyatt","Oxford University led by Sackett and Fleming","Universidad Europea led by Rubio-Villena","Slide: the McMaster University team led by David Sackett and Gordon Guyatt.",2],
+["B","Which three elements does EBM integrate?","Best evidence, clinical experience and the patient's values","Best evidence, hospital protocols and the cost of treatment","Clinical experience, expert opinion and the textbook knowledge","Patient's values, legal rules and the insurance coverage","EBM integrates the best evidence, clinical experience and the patient's values.",1],
+["B","The objective of EBM is that daily practice is based on:","Scientific evidence rather than assumptions or beliefs","The clinical routines learned during university training","The preferences of the clinician about the available options","The most frequent practice in the same healthcare centre","Slide: ensure practice is based on scientific evidence rather than assumptions or beliefs.",1],
+["B","What is the correct order of the five steps (5 A's)?","Ask, Acquire, Appraise, Apply, Assess","Ask, Appraise, Acquire, Apply, Assess","Assess, Ask, Acquire, Appraise, Apply","Acquire, Ask, Apply, Appraise, Assess","The 5 A's model: Ask, Acquire, Appraise, Apply, Assess.",1],
+["B","In Step 1 (Ask), the clinician:","Turns the need for information into a clear, focused clinical question","Searches the literature for original research articles","Checks whether a study is valid and applicable","Reviews the results of the decision already taken","Ask: convert the information need into a focused clinical question (prevention, diagnosis, prognosis, treatment).",1],
+["B","In Step 2 (Acquire), the clinician:","Searches the literature for the best available evidence","Formulates a focused question about the clinical problem of the patient","Integrates the evidence with the patient's preferences","Reassesses his own actions after treatment","Acquire: search for relevant original research articles to answer the clinical question.",1],
+["B","Relying only on training or clinical experience may lead to:","Outdated clinical practice","A faster diagnosis for every patient","A reduction of the risk of bias","A higher level of patient autonomy","Slide: scientific knowledge is constantly evolving, so searching for evidence is a continuous process.",1],
+["B","What does the table 'All that glitters is not gold' show?","Only a minority of papers in major journals have scientific and clinical relevance","Most papers in major journals have scientific and clinical relevance","Journals with abstracts always publish valid research","Papers in the Lancet are always the most relevant","The percentages of relevant papers range from 7.3% to 16.9%, so evidence must be selected critically.",2],
+["B","Step 3 (Appraise) consists of determining whether the evidence is:","Valid, relevant and applicable to the clinical problem","Recent, short, written in English and published in a journal with high impact","Cheap, easy to find and widely quoted","Accepted by the patient and by his family","Critical appraisal: is it valid? what are the results? is it applicable?",1],
+["B","Which question belongs to critical appraisal?","Is the study well designed and is there a risk of bias?","What is the patient's opinion about the proposed treatment?","How should the clinical question be written?","Were the results of the decision satisfactory in practice?","'Is it valid?' asks about study design and risk of bias. The patient's opinion belongs to Apply; the outcome review to Assess.",2],
+["B","The evidence pyramid ranks study types according to:","The strength of the evidence they generally provide","The number of patients included in each study","The year in which each study was published","The cost of carrying out each study","Higher designs reduce bias better, although the quality of each study must always be assessed.",1],
+["B","Step 4 (Apply) means integrating the evidence with:","Clinical expertise and the patient's characteristics, needs and preferences","The recommendations of the pharmaceutical industry and of the manufacturers","The experience of colleagues from other specialties","The results of the previous patient with the same disease","Apply: best available evidence + clinical expertise + patient's characteristics, needs and preferences.",1],
+["B","Step 5 (Assess) consists of:","Reviewing the process, reassessing one's own actions and exploring alternatives","Searching for new articles on the same subject","Writing a focused clinical question from the problem","Deciding which patient receives priority treatment","Assess: critical self-assessment to identify errors and improve the process iteratively.",1],
+["B","A dentist asks: 'In patients with lung cancer, does radiotherapy give better outcomes than chemotherapy alone?' Which step is this?","Ask","Acquire","Appraise","Assess","The example given for Step 1 is a focused clinical question.",1],
+["B","A dentist checks if a trial has a risk of bias before using it. Which step is this?","Appraise","Ask","Apply","Assess","Checking validity and risk of bias is critical appraisal (Step 3).",2],
+["B","Which of these are included in the patient's values?","Preferences, concerns, expectations, personal circumstances, beliefs and opinions","Age, weight, blood pressure and laboratory results","Diagnosis, prognosis, prevention and treatment plan","Insurance, cost, distance and waiting time","The slide lists preferences, concerns, expectations, personal circumstances, beliefs and opinions.",2],
+["C","Non-maleficence is the principle that obliges to:","Protect the patient from potential harms of medicine","Seek the patient's well-being above all other aims, even against his wishes","Respect the decisions taken by the patient","Distribute healthcare resources equitably","Non-maleficence: protect the patient from potential harms of medicine.",1],
+["C","Beneficence is the moral obligation to:","Seek the patient's well-being while respecting his preferences","Avoid any harm caused by medical interventions","Let the patient decide without giving any advice","Share limited resources fairly between patients","Beneficence: seek the patient's well-being while respecting preferences.",1],
+["C","Which principle commits to a fair and equitable distribution of healthcare resources?","Justice","Autonomy","Beneficence","Non-maleficence","Justice = fair and equitable distribution of healthcare resources.",1],
+["C","A patient understands the options and refuses a proposed treatment. Respecting this decision applies the principle of:","Autonomy","Justice","Non-maleficence","Beneficence only","Autonomy = respect for the patient's decisions.",2],
+["C","Informed consent ensures that the subject expresses voluntarily his intention to take part:","After understanding the information provided","Before receiving any information about the procedure","Only if a relative has agreed to the intervention","Only when the intervention is a research study","The subject must understand objectives, benefits, discomforts, risks, alternatives, rights and responsibilities.",1],
+["C","Which are the three moments of the communication process of consent?","Information, decision and signing the document","Diagnosis, treatment and follow-up of the patient","Question, search and appraisal of the evidence","Identification, consultation and examination","Slide: information, decision, signing the document.",1],
+["C","Which element is part of the content of informed consent?","Reasonable alternatives to the proposed intervention","The personal medical history of the dentist who performs the treatment","The price list of the clinic and its insurers","The names of other patients with the same disease","Consent includes the nature of the procedure, reasonable alternatives, risks, benefits and uncertainties, understanding and acceptance.",1],
+["C","The 'reasonable patient standard' asks what:","The average patient needs to know to be informed in the decision","A typical physician would say about the intervention","This particular patient needs to know and understand","The hospital lawyers consider enough information","Reasonable patient standard = what an average patient would need. Physician standard = what a typical doctor would say.",2],
+["C","The 'subjective standard' of information is based on what:","This particular patient needs to know and understand","A typical physician would explain about the procedure","The average patient needs to know in general","The law requires in every clinical situation","Subjective standard: individualized to the patient who must decide.",2],
+["C","The 'reasonable physician standard' asks what:","A typical physician would say about the intervention","The average patient would need to know to take part in the decision","This patient needs to understand to decide","The ethics committee would approve in the case","It is the standard based on professional practice.",2],
+["C","Which interventions require informed consent according to the slides?","Surgery, anesthesia and other invasive procedures","Only surgery performed in a hospital","Routine check-ups and scaling only","Only research studies with healthy volunteers","Slide: surgery, anesthesia and other invasive procedures.",1],
+["D","Preventive medicine consists of measures aimed at:","Promoting and protecting health and reducing the likelihood of disease","Curing established diseases through pharmacological or surgical treatment of patients","Relieving the symptoms of patients with chronic conditions","Predicting the course of a disease from statistical data","Prevention promotes and protects health, reduces disease onset and prevents or controls progression, rather than curing or treating symptoms.",1],
+["D","Which is an objective of prevention?","Prevent or delay the onset of disease and disability","Replace the diagnosis by the clinical examination","Estimate the probability of survival of a patient","Select the patients with the highest priority","Objectives: preserve and promote health; prevent or delay disease and disability; facilitate early diagnosis and treatment.",1],
+["D","Prevention is classified as primary, secondary or tertiary according to:","The point in the natural history of disease where the intervention occurs and its goal","The cost of the intervention for the healthcare system and for the insurance companies involved","The number of professionals taking part in the intervention","The age of the patients who receive the intervention","Slide: classification depends on the moment in the natural history of the disease and the intended goal.",1],
+["D","Primary prevention targets the:","Susceptible population, to reduce the incidence of the disease","Asymptomatic population, to reduce prevalence or consequences","Symptomatic population, to reduce complications","Dying patients, to reduce suffering","Primary: susceptible population; goal = reduce incidence.",1],
+["D","Secondary prevention targets the:","Asymptomatic population, with early detection and treatment","Susceptible population, with vaccines and health education before any risk factor appears","Symptomatic population, to reduce disabilities","Whole population, to remove environmental risks","Secondary: asymptomatic; goal = reduce the prevalence or consequences of the disease ('detect and treat').",1],
+["D","Tertiary prevention aims to:","Reduce complications or disabilities in symptomatic patients","Reduce the incidence of disease in susceptible people","Detect the disease before the first symptoms","Eliminate risk factors in the whole community","Tertiary: symptomatic population; goal = reduce complications or disabilities.",1],
+["D","Vaccines, health education and food hygiene are examples of:","Primary prevention","Secondary prevention","Tertiary prevention","Prognostic assessment","They eliminate risk factors before disease starts: primary prevention (also environmental sanitation, chemoprophylaxis).",1],
+["D","A screening programme that finds a disease before symptoms appear is:","Secondary prevention","Primary prevention","Tertiary prevention","A therapeutic plan","Detecting and treating the asymptomatic disease is secondary prevention.",2],
+["D","Rehabilitation aimed at reducing disability in a symptomatic patient is:","Tertiary prevention","Primary prevention","Secondary prevention","Population screening","Tertiary prevention reduces the impact of an established disease: complications and disabilities.",2],
+["D","The 'natural history of disease' describes:","The evolution of a pathological process without medical intervention","The evolution of the disease under the best treatment","The set of risk factors present in the population","The classification of prevention levels in time","Slide: evolution of a pathological process without medical intervention.",2],
+["E","The word 'prognosis' comes from Greek and means:","Prior knowledge, fore-knowing","Late diagnosis of the disease","Recording of clinical data","Treatment of symptoms","Pro-gnosis = advance knowledge of an event; a prediction about a health problem.",1],
+["E","Prognosis is related to the probability of:","Survival, recurrence, progression and complications","Prevention, screening, vaccination, health education and sanitation measures","Anamnesis, inspection, palpation and percussion","Risk factors, incidence, prevalence and mortality","Slide: prognosis relates to survival, recurrence, progression, complications, etc.",1],
+["E","Which one is a prognostic factor?","Disease stage at the time of diagnosis","The clinic where the patient is treated","The cost of the proposed treatment","The experience of the first dentist","Prognostic factors: patient age, stage at diagnosis, severity or extent, comorbidities, others.",1],
+["E","A qualitative prognosis uses categories such as:","Favorable, guarded and unfavorable","Survival rate at five years","Percentages of probability of recovery","Population statistics of the disease","Qualitative: favorable/good, guarded, unfavorable/poor.",1],
+["E","A 'guarded' prognosis means that:","There is insufficient data to predict the patient's condition","The disease will certainly evolve favorably","The patient is expected to die within weeks","The patient is protected against recurrences","Slide: guarded = insufficient data to predict the condition.",2],
+["E","'5-year survival rate of 85%' is an example of a:","Quantitative prognosis","Qualitative prognosis","Primary prevention","Therapeutic plan","Quantitative prognosis expresses the course through probabilities from statistical data.",1],
+["E","Which is the main limit of a quantitative prognosis?","It gives population-level probabilities and does not determine an individual outcome with certainty","It is simple but depends on clinical judgment","It cannot be expressed with percentages","It can only be used for tumors","Advantage: more objective and precise; but probabilities describe populations, not certain individual outcomes.",2],
+["E","The main advantage of a qualitative prognosis is that it is:","Simple and intuitive, although less precise","Objective and based on statistical data from large groups of patients","Individualized with exact probabilities","Independent of clinical judgment","Qualitative: simple and intuitive, but less precise and more dependent on clinical judgment.",2],
+["E","The probability of a tumor reappearing is a:","Recurrence prognosis","Survival prognosis","Functional prognosis","Complication prognosis","Recurrence prognosis = probability of the tumor recurring.",1],
+["E","'The probability of recovering full mobility' is a:","Functional prognosis","Survival prognosis","Recurrence prognosis","Complication prognosis","Functional prognosis = probability of retaining or recovering a specific function.",1],
+["E","'Patients with Stage II colon cancer have an 80% 5-year survival' refers to:","An affected group or patient cohort","The general population","An individual patient","A healthy risk group","Prognosis by target: general population, affected group / cohort, individual patient.",2],
+["E","A therapeutic plan is a planned set of interventions designed to:","Treat a disease, relieve symptoms, prevent complications or improve quality of life","Predict the future evolution of the disease in the population using statistical data","Record the steps of the care process in a document","Classify the patient according to the surgical risk","Definition from the slide.",1],
+["E","Which is NOT listed as a component of a therapeutic plan?","Screening of the general population","Pharmacological treatment","Dietary management","Psychological support","The plan may include pharmacological, surgical, dietary, physical therapy / rehabilitation, psychological support and other interventions.",2],
+["E","In the therapeutic plan for a child with active caries and high risk, fluoride applications and sealants belong to:","Prevention","Treatment","Follow-up and monitoring","Risk factor control","Slide example: treatment = restorations; risk factor control = hygiene and diet; prevention = fluoride and sealants; follow-up = periodic check-ups.",2],
+["E","In the same caries example, oral hygiene instructions and dietary recommendations are:","Risk factor control","Prevention with fluoride","Restoration of lesions","Periodic monitoring","Risk factor control = oral hygiene instructions and dietary recommendations.",2],
+["F","The clinical history is best defined as:","An organized set of documents and information recording a patient's health status and progress","The interview with the patient used to collect symptoms, personal history and habits in the first visit","The physical examination performed by the dentist","The list of drugs taken by the patient","Medical (clinical) history = organized documents and information on the patient's status and clinical progress through the care process.",1],
+["F","Which element is NOT recorded in the clinical history?","The financial situation of the clinic","Anamnesis","Complementary tests","Evolution and follow-up","It records anamnesis, physical examination, complementary tests, diagnosis, treatment and evolution / follow-up.",1],
+["F","Systematic history taking by dentists helps to:","Identify conditions that could impact the treatment, such as diabetes, epilepsy or heart disease","Replace the clinical examination in low risk patients, since the history already gives the diagnosis","Avoid the need for any complementary test","Make the informed consent unnecessary","It allows individualized care, identification of relevant conditions, oral cancer risk factors and prevention of medical and medico-legal complications.",1],
+["F","Which requirement belongs to the standard for a clinical history form?","It is signed and dated by the patient, parent or guardian","It is filled in only by the dentist after the first visit","It is completed once and never modified","It records only the names of the drugs, without doses","The form is included at the first visit, signed and dated, always updated at the latest appointment, with names and doses of medication.",1],
+["F","When must the clinical history form be updated?","At the most recent appointment, always","Only when the patient changes dentist","Only before general anesthesia","Once a year, in January","Standard: the form must ALWAYS be updated at the most recent appointment.",2],
+["F","Which communication rule is given for history taking?","Introduce yourself and use plain language","Use technical terms so the patient trusts you","Avoid introductions to save time","Ask only closed questions to be quicker","Always introduce yourself; patients are not medically trained, so use plain language.",1],
+["F","Anamnesis is:","The systematic gathering of information about the patient through the clinical interview","The same thing as the whole clinical history, including the examination, the tests and the treatment","The measurement of objective clinical parameters","The set of results of the complementary tests","It is part of the clinical history but not synonymous: the clinical history is a broader concept.",1],
+["F","Why is a large part of the anamnesis subjective?","It comes from the patient's account and perception, not from the professional's observation or measurement","It is based on measurements made with instruments","It is obtained from laboratory and imaging results","It is decided by the dentist's own experience","Slide: it originates from the patient's account, perception or knowledge.",2],
+["F","The structure of the anamnesis:","Systematizes the data but is not a rigid sequence of steps","Must always follow exactly the same order, with no adaptation to the patient","Is used only at the first visit of the patient","Is different for every dentist and has no components","Order and depth of questions can be adapted to the patient and the reason for consultation.",2],
+["F","Which is the correct list of anamnesis components?","Identification, reason for consultation, present illness, medical history, medication, social history, family history","Inspection, palpation, percussion, auscultation, measurement","Temperature, pulse, blood pressure, respiratory rate, oxygen saturation","Prevention, prognosis, therapeutic plan, follow-up","Seven components. The others are examination techniques or vital signs.",2],
+["G","'My tooth hurts', in the patient's own words, is the:","Reason for consultation","History of present illness","Relevant medical history","Family history","Reason for consultation = what the patient says the problem is, usually in his own words.",1],
+["G","The reason for consultation helps to:","Establish a provisional differential diagnosis even before examining the patient","Confirm the final diagnosis with certainty before the physical examination and the tests","Replace the physical examination","Classify the surgical risk of the patient","Slide: it helps to establish a provisional differential diagnosis before examination.",1],
+["G","Which data belong to patient identification?","Age, height, weight, sex and contact data","Allergies, drugs and previous surgeries","Alcohol, tobacco and occupation habits","Diabetes and heart disease in relatives","Identification and demographic data: date of birth, height, weight, sex, marital status, phone, e-mail, work.",1],
+["G","SOCRATES is an acronym used to describe:","The pain in the history of present illness","The components of the physical examination","The levels of the ASA classification","The steps of the evidence-based practice","SOCRATES: Site, Onset, Character, Radiation, Associations, Timing/duration, Exacerbating/relieving factors, Severity.",1],
+["G","In SOCRATES, 'R' stands for:","Radiation: is the pain spreading anywhere else?","Reason: why did the patient come to the dental office today?","Relief: what makes the pain disappear?","Recurrence: has the pain happened before?","R = Radiation. Relieving factors are included in the 'E' (exacerbating and relieving).",2],
+["G","In SOCRATES, 'A' (Associations) refers to:","Other symptoms such as swelling or a bad taste","The activities that start the pain","The age of onset of the symptom","The allergies of the patient","Associations = other symptoms, e.g. swelling, bad taste.",2],
+["G","In SOCRATES, the severity of the pain is rated:","On a visual analogue scale from 1 (minimal) to 10 (unbearable)","As mild, moderate or severe, according to the dentist's own clinical impression","With a blood test of inflammation markers","With the number of analgesics taken each day","Slide: visual analogue scale 1 to 10.",1],
+["G","Which conditions deserve special consideration in the medical history?","Allergies, bleeding disorders, heart disease and diabetes","Hair loss, nail changes and dry skin","Tooth color, tooth position and spacing","Religion, nationality and marital status","Slide: special consideration to allergies, bleeding disorders, heart disease, diabetes.",1],
+["G","What should patients be asked about in the medical history, besides their conditions?","Whether they carry a medical alert card or device","Whether they have been to a dentist before the age of five","Whether they prefer morning or afternoon visits","Whether they have a private insurance","Slide: patients should be asked if they carry a medical alert card or device.",2],
+["G","Possibility of pregnancy and bleeding disorders such as hemophilia belong to the:","Systematic list of relevant medical history items","List of vital signs measured during the initial assessment of the patient","Components of the SOCRATES acronym","Dental specific questions","The easy-to-remember list includes allergies, bleeding disorders, cardiorespiratory, endocrine, syncope, gastrointestinal, hospitalizations, infections, jaundice, renal, pregnancy, mental health and neurological problems.",2],
+["G","The review by systems is a checklist by organ systems used to:","Avoid omissions and detect signs the patient dismissed as irrelevant","Replace the physical examination of the patient","Measure the vital signs of the patient","Record the family history of the patient","Slide: it avoids omissions and detects discomfort or signs the patient may have dismissed.",1],
+["G","When is the review by systems usually performed?","After the chief complaint, present illness and medical history, just before the physical examination","Before asking for the reason for consultation, as the very first step of the interview with the patient at the first visit","After the physical examination and the complementary tests","At the end of the treatment, before follow-up","Slide: typically after exploring the chief complaint, history of present illness and medical history, just before the physical examination.",2],
+["G","Chest pain, palpitations and dyspnea are explored in the review of the:","Cardiovascular system","Respiratory system","Gastrointestinal system","Central nervous system","Cardiovascular: chest pain, palpitations, dyspnea. Respiratory: shortness of breath, wheezing, cough.",2],
+["G","Fever, weight loss, night sweats and fatigue are:","General or constitutional symptoms","Respiratory symptoms","Musculoskeletal symptoms","Genitourinary symptoms","Constitutional symptoms: fever, weight loss, night sweats, fatigue, appetite, sleep.",2],
+["G","Why must the pharmacological history be taken carefully?","Patients often do not mention over-the-counter and non-prescription drugs","Patients always remember every dose and every name of the drugs they take, even OTC ones","Only prescribed drugs affect dental treatment","Drugs are recorded only in the hospital admission","Slide: verify current medications including dosages; OTC and non-prescription drugs are often omitted.",1],
+["G","What is checked in the family history?","Common conditions such as diabetes and heart disease, and genetic problems","The occupation and the housing of the patient","The tobacco and alcohol habits of the patient","The surgeries performed on the patient","Family history: diabetes, heart disease, hereditary genetic issues.",1],
+["G","Alcohol, tobacco, occupation and housing are explored in the:","Social history / habits","Family history","Pharmacological history","Review by systems","Social history: occupation, marital status, housing, dependents, mobility, lifestyle habits and cultural aspects.",1],
+["G","Which statement about the information gathered in the history is correct?","It may be incomplete or inaccurate because it depends on the patient's knowledge, recall and communication","It is always complete and accurate whenever the form has been signed and dated by the patient or the guardian","It never changes over time once recorded","It has no value as evidence in legal claims","Slide: information depends on patient knowledge, recall and adequate communication with the professional.",2],
+["G","Why should the clinical history be updated at every visit, particularly before sedation or anesthesia?","Allergies, medication and pregnancy can change over time","The form expires after three months","The dentist changes at every appointment","The patient forgets his name","Slide: the clinical history can change over time (allergies, medication, pregnancy).",2],
+["G","The medical history form also serves as:","Useful evidence in the event of medico-legal claims","A replacement of the informed consent for invasive procedures","A substitute for the radiographs","A way of avoiding the physical examination","Slide: it provides a basis to investigate and evidence in case of medico-legal claims.",1],
+["H","The clinical examination is the systematic evaluation of the patient through:","Observation, physical examination and, where applicable, measurement of clinical parameters","The interview about the symptoms and the personal history","The review of the laboratory and imaging reports","The questionnaire completed by the patient at home","It aims to identify signs and objective findings. History taking approaches the problem from the patient's perspective.",1],
+["H","Which pair matches an examination technique with its meaning?","Palpation, touching","Percussion, listening","Auscultation, seeing","Inspection, tapping","Inspection = seeing; palpation = touching; percussion = tapping; auscultation = listening; measurement = objective parameters.",1],
+["H","Percussion consists of:","Tapping","Touching","Listening","Seeing","Percussion = tapping, e.g. the posterior chest wall comparing resonance side to side.",1],
+["H","Auscultation consists of:","Listening, for example to heart sounds or bowel sounds","Tapping, for example the posterior chest wall compared side to side","Touching, for example the liver edge","Seeing, for example the skin color","Auscultation = listening.",1],
+["H","The clinical examination begins with:","A general assessment followed by vital signs","The examination of the specific organ with the symptom","The percussion of the posterior chest wall","The request of complementary tests","Slide: general assessment, then vital signs; the extent depends on the chief complaint, patient condition and care setting.",1],
+["H","Which item belongs to the general assessment?","Level of consciousness and behavior","Pulse and heart rate","Blood pressure","Oxygen saturation","General assessment: general condition, consciousness and behavior, skin and mucosal color, hydration, other visible signs. The others are vital signs.",1],
+["H","In the general assessment, inspection looks for:","Pallor, jaundice and cyanosis","Crackles and wheezes heard with the stethoscope over the chest","Reflexes and muscle strength","Liver and spleen enlargement","Inspection: pallor, jaundice (skin / sclerae) and cyanosis (central / peripheral).",1],
+["H","Which list gives the vital signs mentioned in the slides?","Temperature, pulse, blood pressure, respiratory rate and O2 saturation","Temperature, weight, height, pulse and hydration","Pulse, reflexes, consciousness, skin color and breathing","Blood pressure, glucose, cholesterol, urea and iron","Five vital signs: temperature, pulse / heart rate, blood pressure, respiratory rate, O2 saturation.",1],
+["H","What is the normal temperature range given in the slides?","35.5 to 37.5 °C","36.5 to 38.5 °C","34.5 to 36.5 °C","37.5 to 39.5 °C","Temperature 35.5–37.5 °C (95.9–99.5 °F).",2],
+["H","A raised temperature more than 24 hours after surgery may indicate:","Infection, a transfusion reaction, thermoregulatory failure or shock","A normal physiological reaction to the surgery that never needs any further investigation","A normal variation with age","A low level of oxygen saturation","Temperature is physiologically elevated up to 24 hours after surgery; otherwise it may indicate these problems.",3],
+["H","The normal respiratory rate in adults is:","12 to 18 breaths per minute","20 to 30 breaths per minute","6 to 10 breaths per minute","60 to 80 breaths per minute","Respiratory rate 12–18/min; increased in chest infections, pulmonary edema and shock.",1],
+["H","Which adult pulse is described as normal?","60 to 80 beats per minute, regular","100 to 140 beats per minute, regular","40 to 50 beats per minute, regular","80 to 100 beats per minute, irregular","Adults 60–80 bpm; children up to 140 bpm; it should be regular.",2],
+["H","The blood pressure range in the slides is:","120–140 / 60–90 mmHg, increasing with age","160–180 / 100–110 mmHg, decreasing with age","80–100 / 40–50 mmHg, increasing with age","120–140 / 60–90 mmHg, decreasing with age","A dropping blood pressure may indicate hypovolemia or another form of shock.",2],
+["H","A dropping blood pressure may indicate:","Hypovolemia or another form of shock","A physiological variation of age","Chest infection and pulmonary edema","A reaction to the transfusion only","Slide: dropping BP may indicate hypovolemia or shock.",2],
+["H","After the initial assessment, the examination is:","Directed to the relevant regions, organs and systems according to the history","Repeated in all the systems with exactly the same depth, whatever the chief complaint of the patient","Stopped if the vital signs are normal","Replaced by complementary tests","Specific (targeted) assessment based on the medical history and clinical context.",1],
+["H","In the examination of the cardiovascular system the clinician:","Takes the pulse and blood pressure, listens to heart sounds and palpates peripheral and carotid pulses","Palpates the liver and spleen and listens to bowel sounds","Percusses the posterior chest wall and compares resonance","Checks orientation, cranial nerves and reflexes","Cardiovascular: pulse, BP, heart sounds, peripheral pulses, carotid pulse.",2],
+["H","Crackles and wheezes are looked for in the chest by:","Auscultation","Inspection","Palpation of the neck","Measurement of the pulse","Auscultate the chest for crackles or wheezes (infection, fluid or asthma).",1],
+["H","In the gastrointestinal examination, the liver is palpated in the:","Right upper quadrant","Left upper quadrant","Right flank","Left lower quadrant","Liver: right upper quadrant; spleen: left upper quadrant. Healthy kidneys are not palpable.",2],
+["H","Which is part of the central nervous system examination?","Orientation in time, place and person, cranial nerves and reflexes","Percussion of the posterior chest wall","Palpation of the liver and spleen","Measurement of the respiratory rate","CNS: alert and oriented, cranial nerve examination, limb movement and strength, reflexes.",1],
+["H","Why is range of motion of the cervical spine considered in the musculoskeletal examination?","The patient may need hyperextension during clinical procedures","The cervical spine is always painful in dental patients, especially in older people","The jaw cannot open if the neck is stiff in all cases","It replaces the examination of the temporomandibular joint","Slide: consider limitations and arthritis affecting the cervical spine, as hyperextension may be required.",3],
+["I","According to the slides, complementary tests are used to:","Guide, confirm or rule out a diagnostic hypothesis","Replace the medical history and the clinical examination","Act as the main clinical activity of the first visit","Screen every patient whether or not there is a suspicion","They add information to the history and the examination; they never replace them or serve as the primary activity.",1],
+["I","Which statement is NOT a requirement for ordering a complementary test?","It should be ordered routinely for every new patient","It must be ordered with a specific clinical objective","It must have documented sensitivity and specificity","It must offer the best balance of utility, risk and cost","The slides require intentionality, an optimal cost-effective choice, the patient's best interest and documented sensitivity and specificity. Routine ordering for everyone is the opposite of intentionality.",1],
+["I","'Intentionality' of a complementary test means that it:","Is ordered with a specific indication and clinical objective","Is requested only when the patient asks for it explicitly during the visit","Is performed after the diagnosis has already been confirmed","Is chosen because it is the newest technique available","Intentionality: the test should be ordered with a specific indication and clinical objective.",1],
+["I","A test is 'optimal' in the sense of the slides when it has:","The best balance of utility, risk and cost","The lowest price whatever its diagnostic accuracy","The longest list of parameters measured in one sample","The highest number of images produced per examination","The optimal / most cost-effective option is the one with the best balance of utility, risk and cost.",1],
+["I","A complementary test serves the patient's best interest when:","The expected benefit outweighs the potential risks or adverse effects","The risk of the test is exactly equal to its expected benefit for the patient","The test has been ordered previously for similar patients","The result will be filed in the medical record for later use","Slide: the expected benefit must outweigh potential risks or adverse effects.",2],
+["I","Sensitivity is the proportion of:","True positives correctly identified among all people with the disease","True negatives correctly identified among all the healthy people who were examined","Positive results that are confirmed later by a second test","Patients who accept to undergo the diagnostic procedure","Sensitivity = ability to correctly detect individuals who have the disease.",1],
+["I","Specificity is the ability of a test to:","Correctly identify the individuals who do NOT have the disease","Detect every individual who has the disease without exception, even at very early stages","Give the same result when the test is repeated several times","Detect the disease at the earliest stage of its evolution","Specificity = proportion of true negatives correctly identified.",1],
+["I","Which formula gives the sensitivity of a test?","TP / (TP + FN)","TN / (TN + FP)","TP / (TP + FP)","TN / (TN + FN)","Sensitivity = TP / Total positives = TP / (TP + FN). The slide writes VP (verdaderos positivos) for TP.",2],
+["I","Which formula gives the specificity of a test?","TN / (TN + FP)","TP / (TP + FN)","TN / (TN + FN)","FP / (FP + TN)","Specificity = TN / Total negatives = TN / (TN + FP).",2],
+["I","A test misses many patients who really have the disease. Which value is low?","Sensitivity","Specificity","Cost","Invasiveness","Missing diseased patients means many false negatives, so TP / (TP + FN) falls: low sensitivity.",2],
+["I","A test is negative in a healthy patient. This result is a:","True negative","False negative","True positive","False positive","Healthy and negative = true negative, the group counted in specificity.",1],
+["I","In clinical practice, what often happens between sensitivity and specificity?","Raising one often lowers the other","Both always rise together as the test improves","They are always equal for any given test","They are independent and never influence each other","The slide describes a trade-off: increasing sensitivity often reduces specificity, and vice versa.",2],
+["J","A baseline blood test combines:","A complete blood count and basic biochemistry markers","Only a platelet count and a glucose measurement taken in a fasting patient","A urine dipstick and a stool culture for pathogens","A hormonal profile and a panel of tumor markers","The baseline panel = complete blood count (CBC) + key metabolic chemical markers (biochemistry).",1],
+["J","Hemoglobin, hematocrit, MCV, MCH and MCHC are:","Red blood cell (erythrocyte) indices","White blood cell lineage parameters","Platelet parameters","Renal function markers","These are the erythrocyte indices of the complete blood count.",1],
+["J","Which cell types belong to the differential leukocyte count?","Neutrophils, lymphocytes, monocytes, eosinophils and basophils","Neutrophils, platelets, erythrocytes, monocytes, basophils and hemoglobin","Lymphocytes, thrombocytes, eosinophils and red blood cells","Monocytes, hemoglobin, neutrophils, basophils and platelets","The differential count lists the five types of white cells. Platelets and erythrocytes are other lineages.",2],
+["J","Which pair are platelet parameters in the CBC?","Platelet count and MPV","Hemoglobin and hematocrit","MCH and MCHC","Total leukocytes and eosinophils","Platelet parameters: platelet count and MPV (mean platelet volume).",1],
+["J","MPV stands for:","Mean Platelet Volume","Mean Plasma Viscosity","Maximum Pulse Volume","Mean Protein Value","MPV = Mean Platelet Volume, listed under thrombocytes.",1],
+["J","Which of these is a measure of energy metabolism in basic biochemistry?","Glucose","Urea","Calcium","Triglycerides","Slide: energy metabolism = glucose. Triglycerides belong to the lipid profile.",1],
+["J","The lipid profile includes:","Cholesterol and triglycerides","Urea and uric acid","Iron and calcium","Glucose and hemoglobin","Lipid profile = cholesterol, triglycerides.",1],
+["J","Urea and uric acid are grouped as markers of:","Renal function (waste products)","Energy metabolism","Mineral and iron metabolism","Coagulation status","Slide: renal function (waste products) = urea, uric acid.",1],
+["J","Iron and calcium belong to which biochemistry group?","Mineral and iron metabolism","Renal function","Lipid profile","Energy metabolism","Slide: mineral and iron metabolism = iron, calcium.",1],
+["J","Anemia is detected early through changes in:","Hemoglobin level and erythrocyte indices such as MCV and MCH","Total leukocyte count and the differential lineage","Fasting glucose and the lipid profile values","Urea, uric acid and serum calcium concentration in the biochemistry panel","Anemias: alterations in hemoglobin and erythrocyte indices (MCV, MCH).",2],
+["J","An infection or inflammatory state is suggested by:","Changes in the total leukocyte count and the differential","A fall in hemoglobin together with a low MCV","A fall in hemoglobin together with a low MCV and a low MCH","An abnormal platelet volume without other changes","Infections and inflammation: changes in total leukocyte count and differential lineage.",1],
+["J","Which finding in the baseline blood panel points to diabetes mellitus?","Elevated blood glucose","Low hematocrit","Raised eosinophil count","Reduced platelet count","Diabetes mellitus: elevated blood glucose levels.",1],
+["J","TSH and free T4 are part of a:","Thyroid profile, i.e. a hormonal evaluation","Complete blood count","Urine dipstick evaluation","Lipid profile","Hormonal evaluation: thyroid profile (TSH, free T4), sex hormones or cortisol.",2],
+["J","Prothrombin and partial thromboplastin times are examples of:","Advanced coagulation testing","Basic energy metabolism testing","Red blood cell indices","Urine sediment analysis","Advanced coagulation testing: prothrombin / partial thromboplastin times and specific clotting factors.",2],
+["J","Tumor markers, viral serologies and autoimmune panels are:","Targeted investigations ordered after abnormal baseline results","Routine parameters measured in every complete blood count of any patient","Components of the basic biochemistry panel","Parameters measured on a urine dipstick","They are 'other targeted investigations' that follow abnormal results or persisting suspicion.",2],
+["J","How are the sampling procedures for blood and urine classified?","Venipuncture is minimally invasive and urine collection is non-invasive","Both are highly invasive and need a surgical setting with local anesthesia","Venipuncture is non-invasive and urine collection is invasive","Both are non-invasive since no instrument is used","Slide: venipuncture is minimally invasive; routine urine collection is entirely non-invasive.",2],
+["K","Urinalysis is organized in which three parts?","Macroscopic appearance, chemical dipstick and microscopic sediment","Culture, antibiogram and PCR analysis of the sample taken from the patient","Volume, 24-hour protein and hormonal evaluation","Color, density and bacterial staining by the Gram method","Urine tests: macroscopic (physical), chemical (dipstick) and microscopic (sediment).",1],
+["K","The macroscopic examination of urine assesses:","Volume, color and clarity or turbidity","pH, specific gravity, glucose and protein","Nitrites and leukocyte esterase content","Mineral crystals and tubular casts in the sediment","Macroscopic: sample volume, color and clarity. The others belong to dipstick or sediment.",1],
+["K","Which dipstick parameters are listed as 'routine'?","pH, specific gravity, glucose and protein","Nitrites and leukocyte esterase only","Ketones, bilirubin and urobilinogen","Red cells, white cells and epithelial cells","Routine: pH, specific gravity, glucose, protein.",2],
+["K","Nitrites and leukocyte esterase are on the dipstick as:","Infectious markers","Metabolic or hepatic markers","Routine physical parameters","Markers of occult blood","Slide: infectious markers = nitrites and leukocyte esterase.",1],
+["K","Ketones, bilirubin and urobilinogen are described as:","Metabolic and hepatic markers","Infectious markers","Cellular elements of the sediment","Routine parameters such as pH","Metabolic/hepatic markers: ketones, bilirubin, urobilinogen.",1],
+["K","The urine sediment is examined to find:","Cells, microorganisms, mineral crystals and tubular casts","Only pH and specific gravity of the sample read on the dipstick","Only glucose and protein at the strip level","Only the color and the clarity of the sample","Microscopic analysis: cellular elements, microorganisms (bacteria, yeasts) and solid structures (crystals, casts).",2],
+["K","A urinary tract infection is suggested by:","Nitrites, leukocyte esterase or microorganisms on microscopy","Proteinuria with pathological casts only","Proteinuria with pathological casts and a high number of epithelial cells only","A pale yellow clear urine of normal volume","UTI: nitrites, leukocyte esterase or microorganisms seen under the microscope.",1],
+["K","Proteinuria and pathological casts suggest:","Renal disease or parenchymal damage","A urinary tract infection","A hepatic or biliary disorder","Poorly controlled diabetes mellitus","Renal disease or parenchymal damage: protein excretion or pathological casts.",2],
+["K","Abnormal bilirubin or urobilinogen in the urine suggests:","A hepatic or biliary disorder","A urinary tract infection","A renal parenchymal lesion","An anemia of the red cell lineage","Hepatic or biliary disorders: abnormal bilirubin or urobilinogen.",2],
+["K","What does a urine culture with AST provide?","The causative pathogen and its susceptibility to antibiotics","The total daily protein excretion over 24 hours in the patient's urine","The glucose metabolism of a given tissue region","The bone mineral density of the patient","Urine culture and antimicrobial susceptibility testing identify the pathogen and its susceptibility profile.",2],
+["K","The 24-hour urine protein measurement is used to assess:","The severity of glomerular filtration barrier impairment","The nature of the bacteria causing an infection of the urinary tract","The presence of bilirubin in the biliary tract","The density of the bone in the lumbar spine","24-hour urine protein: total daily excretion, to assess severity of glomerular filtration barrier impairment.",3],
+["L","Microbiological studies aim to detect:","Bacteria, viruses, fungi or parasites","Only bacteria present in the oral cavity","Abnormal cells in a tissue sample","Changes in bone mineral density","Laboratory tests to detect pathogenic microorganisms: bacteria, viruses, fungi, parasites.",1],
+["L","Which of the following is a body fluid specimen in the slides?","Cerebrospinal fluid","Pharyngeal swab","Open wound exudate","Expectorated sputum","Body fluids: blood, urine, CSF. Throat swabs and wound exudates are exudates and swabs; sputum belongs to stool and sputum.",2],
+["L","A pharyngeal swab is classified as:","An exudate or swab specimen","A body fluid specimen","A stool or sputum specimen","A surgical tissue specimen","Exudates and swabs: pharyngeal, vaginal and open wound exudates.",2],
+["L","What is microbiological culture?","Inoculating the specimen on growth media to isolate and propagate the pathogen","Staining cells to see their shape and structure under the light microscope in the lab","Amplifying pathogen nucleic acids to detect them with high sensitivity","Exposing a bacterium to several antibiotics to see its response","Culture = inoculation onto specialized growth media to isolate and propagate the pathogen.",1],
+["L","The Gram stain and the Acid-Fast stain are examples of:","Differential stains used under light microscopy","Molecular techniques that amplify the DNA of the pathogen","Culture media for isolating bacteria","Tests of antibiotic susceptibility","Differential stains show cellular morphology and structure under light microscopy.",2],
+["L","PCR is used in microbiology to:","Amplify and detect pathogen-specific DNA or RNA","Grow the pathogen on a solid medium containing nutrients","Stain the bacterial wall with a dye","Measure the response to antibiotics","PCR is molecular diagnostics: direct amplification and detection of nucleic acids, with high sensitivity.",1],
+["L","When is an antibiogram performed?","After a bacterium has been identified","Before any culture has been started","Only on blood samples of the patient","Instead of the culture of the sample","The antibiogram follows identification: the bacterium is exposed to different antibiotics.",2],
+["L","In an antibiogram, a 'susceptible' bacterium is one that:","Is killed by the drug","Is not affected by the drug","Grows faster in the presence of the drug","Cannot be isolated on any medium","Susceptible: the drug kills it. Resistant: the drug has no effect.",1],
+["L","One benefit of the antibiogram highlighted in the slides is that it:","Helps prevent antibiotic resistance","Identifies the bacterial species without a culture","Replaces the need for any other laboratory test","Measures the total number of white blood cells","Slide: it helps prevent antibiotic resistance by guiding targeted therapy.",2],
+["L","Anatomic pathology is the specialty that:","Analyzes tissue and cellular specimens to diagnose diseases","Detects pathogenic microorganisms in body fluids and exudates","Records the electrical activity of the heart muscle","Measures the mineral content of the bone tissue","Definition from the slide: analysis of tissue and cellular specimens to diagnose diseases.",1],
+["L","Which list gives the three types of specimens in anatomic pathology?","Biopsy, excision and smear","Biopsy, culture and smear","Excision, swab and catheter","Smear, antibiogram and excision","Slide: biopsy, excision, smear.",1],
+["L","A biopsy is the:","Microscopic examination of a tissue sample or fluid portion taken from a living organism","Surgical removal of an entire abnormal area of tissue with a margin of normal tissue","Spreading of loose cells in a thin layer over a glass slide","Insertion of a tube with a camera into a body cavity","Biopsy = microscopic examination of tissue or fluid extracted from a living organism.",1],
+["L","Which procedure removes the whole abnormal area plus a margin of normal tissue?","Excision","Biopsy","Smear","Endoscopy","Excision: the entire abnormal area is removed, usually with a margin of surrounding normal tissue.",1],
+["L","A smear (cytology) is characterized by the fact that:","No solid tissue is cut: exfoliated cells or fluids are collected","A fragment of solid tissue is cut from the lesion for examination","The whole lesion is removed with a surrounding margin","A bacterium is exposed to different antibiotics","Smear: only exfoliated cells or body fluids are collected and spread on a slide.",2],
+["M","An electrocardiogram (ECG) is useful because it:","Gives evidence of asymptomatic heart disease and helps estimate anesthetic and surgical risk","Measures the glucose metabolism of the myocardium and the blood flow in the coronary arteries","Shows the coronary arteries after insertion of a catheter","Identifies the pathogen responsible for an infection","Slide: evidence of asymptomatic cardiovascular disease; in known heart disease it estimates risk for general anesthesia and surgery.",2],
+["M","According to the slides, who should have an ECG whatever the surgical risk?","All patients over 60 years of age","All patients under 18 years of age","Only patients who have a diagnosed heart disease","Only patients scheduled for general anesthesia","Slide: all patients over 60, regardless of surgical risk classification.",2],
+["M","Which patient group is also listed for an ECG?","Smokers","Patients with a known allergy to latex","Pregnant patients in the first trimester","Patients with an isolated dental caries","The ECG is obtained for smokers, for patients with cardiac, respiratory or renal history or symptoms before invasive surgery, and for everyone over 60.",2],
+["M","Cerebrospinal fluid analysis includes:","Chemical composition (glucose, ions, proteins) and microscopy (cells, microorganisms)","Only the count of red blood cells and platelets in the cerebrospinal fluid sample taken","Only the search for bilirubin and urobilinogen","Only the measurement of bone mineral density","CSF: glucose, ions (Na, K, Cl) and proteins, plus microscopy for cells and microorganisms.",2],
+["M","Endoscopy is:","The visual examination of internal cavities with a tube that has a camera and a light","The injection of a radioactive tracer into a vein to follow its distribution in the body","The use of sound waves passed through the skin","The insertion of a catheter into the coronary arteries","Endoscopy uses an endoscope, a tube equipped with a camera and a light source.",1],
+["M","Cardiac catheterization is a technique used to:","Study or treat coronary arteries and cardiac conditions through a catheter","Record the electrical activity of the heart from the skin of the chest and limbs","Obtain a sample of cerebrospinal fluid by puncture","Produce images of the heart with sound waves","It can be diagnostic or therapeutic: a catheter is inserted to aid diagnosis or deliver treatment.",2],
+["N","Which of these is NOT an imaging technique listed in the slides?","Cerebrospinal fluid analysis","Scintigraphy","Densitometry","Mammography","The imaging list: X-ray, CT, MRI, PET, scintigraphy, ultrasound, mammography, densitometry, others.",1],
+["N","Plain X-ray is diagnostically useful because it is:","Inexpensive, rapidly acquired and widely available","Free of any radiation and suitable for soft tissues","Able to show metabolic function of an organ","Performed only in specialized hospital centers","Slide: inexpensive, rapidly acquired, widely available, with a relatively low radiation dose.",1],
+["N","Plain X-ray is especially useful to image:","Bone and joint diseases, fractures, dislocations and dental conditions","Soft tissue masses and fluid-filled cysts in organs such as the liver or the kidney","Glucose metabolism in the brain or a tumor","The distribution of a radionuclide in the thyroid","Plain X-ray: bone and joint disease, fractures, dislocations and dental conditions.",1],
+["N","Dental radiography is divided into:","Intraoral and extraoral techniques","Periapical and panoramic techniques only","Static and dynamic techniques of acquisition","Digital and analog techniques only","Slide: intraoral radiography and extraoral radiography.",1],
+["N","Which three radiographs are intraoral?","Periapical, bitewing and occlusal","Periapical, panoramic and occlusal","Bitewing, panoramic and lateral cephalometric","Occlusal, lateral cephalometric and panoramic","Intraoral: periapical, bitewing (interproximal), occlusal. Extraoral: panoramic and lateral cephalometric.",1],
+["N","Which two radiographs are extraoral?","Panoramic and lateral cephalometric","Periapical and bitewing","Bitewing and occlusal","Occlusal and panoramic","Extraoral radiography: panoramic and lateral cephalometric (teleradiography).",1],
+["N","In a periapical radiograph the X-ray beam is aimed directly at:","The apex of the target tooth","The contact points between two teeth","The crowns of the posterior teeth","The center of the mandible and maxillae","Periapical: the beam is aimed at the apex of the target tooth, with the receptor inside the mouth.",1],
+["N","A periapical radiograph shows:","The tooth from crown to root apex, the periodontal ligament space and the surrounding alveolar bone","Only the crowns and the crestal bone of the posterior teeth, including the contact points between neighbouring teeth","Both arches on a single film in a general view","The lateral view of the face and the skull","Periapical radiography displays the complete tooth structure and the periapical tissues in detail.",2],
+["N","The two techniques to obtain a periapical radiograph are:","Paralleling and bisecting-angle","Bitewing and occlusal","Panoramic and cephalometric","Tomographic and interproximal","Periapical radiographs: bisecting-angle technique or paralleling technique.",1],
+["N","The paralleling technique is described as:","The most precise and reproducible, with minimal geometric distortion","The most difficult, with the highest geometric distortion of all the periapical images","Held in place by the patient's finger for convenience","Based on the plane that bisects the angle of tooth and film","Paralleling: most precise and reproducible technique with minimal geometric distortion.",1],
+["N","In the paralleling technique the receptor and the beam are placed so that:","The receptor is parallel to the tooth and the beam is at a right angle to both","The receptor is bisecting the angle and the beam is perpendicular to that plane","The receptor is against the occlusal plane and the beam is vertical","The receptor is outside the mouth and the beam passes through the apex","A positioning device keeps the receptor parallel to the tooth; a beam alignment device directs the beam at right angles to both.",2],
+["N","Which technique is the gold standard to diagnose bone lesions in periodontal disease and follow treatment outcomes?","Paralleling periapical","Bisecting-angle periapical","Occlusal","Lateral cephalometric","Slide: paralleling is the gold standard for bone lesions in periodontal disease and for evaluating progression or outcomes over time.",2],
+["N","Which statement about the bisecting-angle technique is correct?","It is technically more challenging and gives higher geometric distortion","It gives the lowest geometric distortion of all periapical images when well positioned","It requires a beam alignment device to be reproducible","It is the technique used for bone loss follow-up over time","Bisecting-angle: more difficult and with higher geometric distortion.",2],
+["N","In the bisecting-angle technique the central ray is directed:","At a right angle to the plane that bisects the angle between tooth and film","At a right angle to both the tooth and the film receptor, using a beam alignment device","Along the long axis of the tooth toward the apex only","Through the contact points in the horizontal plane","Bisecting-angle: central ray perpendicular to the plane bisecting the angle formed by tooth and film.",3],
+["N","A drawback of holding the film with the patient's finger in the bisecting technique is that:","The finger is needlessly exposed to radiation","The film is always positioned too far from the tooth","The beam cannot reach the apex of the tooth","The patient cannot bite on any holder","Slide: it is typically held by the patient's finger, which needlessly exposes the finger to radiation.",1],
+["N","Which image keeps the proportions between its components?","The one obtained with the paralleling technique","The one obtained with the bisecting-angle technique","Both images keep the same proportions","Neither of the two images keeps the proportions","Paralleling: image appears larger than the original but maintains proportions. Bisecting: keeps overall dimension but not proportions.",3],
+["N","Another name for the bitewing radiograph is:","Interproximal radiography","Occlusal radiography","Orthopantomography","Teleradiography","Bitewing = interproximal radiography, named after the 'wing' on which the patient bites.",1],
+["N","In a bitewing radiograph the X-ray beam is centered on:","The crowns of the posterior teeth","The apex of the target tooth","The whole mandible and maxillae","The lateral view of the skull","Bitewing: the beam is centered on the crowns of the posterior teeth, through the contact points.",2],
+["N","Bitewing radiographs are used to diagnose:","Caries, overhangs, calculus and crestal bone level changes","Impacted teeth and growth of the jaws before the orthodontic treatment","Skeletal proportions before orthodontic treatment","Bone mineral density of the maxillae","Bitewing displays crowns and crestal bone: caries, overhangs, calculus and bone loss.",2],
+["N","What does the occlusal radiograph show?","The position and condition of teeth, including those not yet erupted","Only the crown of the molars and the crestal bone in the posterior region","A lateral view of the face and the skull","The apex of a single tooth and its ligament","Occlusal: observation of the position and condition of teeth, even unerupted ones.",2],
+["N","For an occlusal radiograph, the patient:","Bites down on a plate between the lower and upper arches","Holds the film with a finger against the tooth and the beam is aimed at the apex","Rotates the head while a device turns around","Lies down inside a closed scanner","Occlusal: the patient bites on a plate between the arches, with the tube almost perpendicular to it.",1],
+["N","The panoramic radiograph (orthopantomography) provides:","On a single film, a general image of the maxillae, mandible and teeth","A detailed image of the apex of one single tooth and its periodontal ligament space","A lateral view used to study growth of the face","Multiple slices of the head in all the planes","Panoramic: one film with a general view of both arches and bone.",1],
+["N","How is the panoramic radiograph related to intraoral radiographs?","It complements them but does not replace them","It replaces periapical and bitewing radiographs","It is always less useful than a lateral cephalometric","It is taken inside the mouth with a sensor","Slide: a complement to periapical or interproximal radiographs, not a substitute for intraoral radiographs.",1],
+["N","The panoramic radiograph is based on:","Tomography, with a device that rotates around the patient","A film placed between the upper and lower arches of the patient","A radioactive tracer injected in a vein","Sound waves passed through the skin","Slide: based on tomography, performed with a device that rotates around the patient.",2],
+["N","Teleradiography is mainly requested:","Before starting orthodontic treatment","Before any restorative treatment of caries","After a tooth extraction to control healing","To measure the bone density of the patient","Teleradiography (lateral cephalometric) is primarily used before orthodontic treatment.",1],
+["N","Cephalometry allows the clinician to observe:","Skeletal proportions, bite problems and tooth angulation","Interproximal caries and calculus between teeth","Unerupted teeth under the floor of the mouth","The apex and the periodontal ligament of a tooth","Lateral view of the face: skeletal proportions, growth, intermaxillary relationship, bite problems, tooth angulation.",2],
+["O","Computed tomography (CT) is a special type of radiograph that:","Produces multiple images of the inside of the body","Produces a single image of the teeth on one film","Uses sound waves to create an outline of organs","Uses radioactive tracers injected in a vein","CT / CAT: a special radiograph that produces multiple images of the inside of the body.",1],
+["O","Cone beam CT (CBCT) is described as:","A variant of CT increasingly used in dentistry, for example for implants","A type of ultrasound for soft tissues of the mouth and the salivary glands","A type of intraoral radiograph for crowns","A nuclear technique that records radioactivity","Slide: CBCT is an increasingly used variant in dentistry, especially for implant procedures.",1],
+["O","CBCT is particularly useful in which dental fields?","Implantology, endodontics and orthodontics","Periodontology, prosthodontics and oral medicine only","Operative dentistry and pediatric dentistry only","Oral surgery and public health only","Slide: implantology, endodontics, orthodontics.",2],
+["O","CBCT can show better than conventional radiography:","Erupted and unerupted teeth and roots, and structures conventional films cannot capture","Only the crowns of the posterior teeth in profile, as seen on a conventional bitewing radiograph","Only the soft tissues of the lips and cheeks","The electrical activity of the dental pulp","CBCT: precise view of maxillae, teeth and roots (erupted or not) and structures that conventional radiography cannot capture.",2],
+["O","Magnetic resonance imaging (MRI) uses:","Radio waves and powerful electromagnets that align hydrogen atoms","X-rays emitted in a narrow cone that rotates around the patient's head","High-frequency sound waves and a transducer","A radionuclide with affinity for the organ studied","MRI: radio waves and large electromagnets aligning hydrogen atoms to create 3D images.",1],
+["O","How are MRI examinations described in the slides?","Safe and non-invasive","Minimally invasive because of a venous injection","Invasive because of an endoscope","Low-dose but invasive","Slide: MRI is a safe and non-invasive procedure that creates 3D images of internal organs.",2],
+["O","Which substances are injected for PET according to the slides?","Short half-life radionuclides such as 11C, 15O or 13N","Long half-life radionuclides taken orally before the examination","Contrast gels applied to the mucosa","High-frequency sound wave emitters","PET: radioactive molecules made of short half-life radionuclides (11C, 15O, 13N) injected intravenously.",2],
+["O","What does PET show when glucose is the injected molecule?","Glucose metabolism, i.e. how much energy a region uses","The shape and the size of the dental roots in each of the teeth","The density of the bone mineral in the spine","The solid or fluid nature of a mass","With glucose, PET displays glucose metabolism, for instance in the brain or a tumor.",2],
+["O","PET provides information on:","Different biochemical functions, depending on the molecule injected","Only the anatomy of bones and joints, without any biochemical information","Only the position of unerupted teeth","Only the size of soft tissue masses","Depending on the type of molecule injected, PET gives information on different biochemical functions.",2],
+["O","Scintigraphy consists of:","Giving a radionuclide with affinity for the organ and recording the distribution of radioactivity","Passing high-frequency sound waves through the skin with a transducer and recording the echoes","Aligning hydrogen atoms with a strong magnetic field","Taking low-dose X-rays of the breast","Scintigraphy: radionuclide with affinity for the organ or tissue of interest; the distribution of radioactivity is recorded.",1],
+["O","Scintigraphy is particularly useful to detect abnormalities in:","Bone, salivary glands, thyroid gland and lymph nodes","The enamel and the dentine of the crowns of the erupted teeth","The coronary arteries and the heart valves","The fetus during pregnancy","Slide: bone, salivary glands, thyroid gland and lymph nodes.",1],
+["O","How long may the patient wait between the injection and the scintigraphy scan?","Up to 3 hours","Up to 30 seconds","Up to 24 hours before any scan","Up to 7 days in all cases","Slide: the patient may have to wait up to 3 hours. The radioactivity typically disappears within 24 hours.",2],
+["O","The radioactivity given in scintigraphy:","Is small and typically disappears from the body within 24 hours","Is high and remains in the body for several weeks after the injection","Is dangerous for people who stay near the patient","Is absent, since only sound waves are used","Slide: small amount, not dangerous to the patient or anyone nearby, gone within 24 hours.",2],
+["O","Ultrasound is based on:","High-frequency sound waves sent by a transducer and their reflected echoes","Radio waves emitted inside a strong magnetic field that aligns the hydrogen atoms","Short half-life radionuclides injected into a vein","Low-dose X-rays on a digital sensor","Ultrasound: inaudible high-frequency sound waves; the pattern of echoes outlines the organ.",1],
+["O","Why is ultrasound used for soft tissues rather than bone?","Echoes outline organs, which suits soft tissues","Sound waves cannot be generated near hard tissue","Bone is always too small to be examined","Bone is only studied with radioactive tracers","Slide: the pattern of reflected echoes creates an outline of the organ, so ultrasound is used for soft tissues rather than bone structures.",2],
+["O","Which of these can ultrasound do?","Determine whether a mass is solid or fluid-filled","Measure bone mineral density in the spine and the hip","Show glucose consumption in a tumor","Show unerupted teeth in three dimensions","Ultrasound measures size, detects structural abnormalities, tells solid from fluid-filled masses and monitors fetal growth.",2],
+["O","Mammography is a type of breast imaging that:","Uses low-dose X-rays to detect cancer early, before symptoms","Uses a radionuclide to detect cancer in the thyroid gland and in the bone","Uses magnetic fields to measure bone density","Uses a catheter to study the coronary arteries","Mammography: low-dose X-rays for early detection of breast cancer, when it is most treatable.",1],
+["O","Bone densitometry measures:","Bone mineral density (BMD)","Blood glucose and cholesterol levels","The volume of urine and its clarity","The thickness of the enamel of the teeth","Densitometry is similar to an X-ray and measures the amount of bone mineral in the tissue.",1],
+["O","Which technique is best to plan the placement of dental implants?","CBCT","Mammography","Electrocardiogram","Bone densitometry","CBCT is increasingly used in dentistry for implant procedures.",2],
+["O","Which test would you request to follow fetal growth during pregnancy?","Ultrasound","Scintigraphy","Panoramic radiograph","PET","Ultrasound monitors fetal growth during pregnancy.",1],
+["O","A patient needs an examination of the thyroid gland and the lymph nodes with a radionuclide. Which technique fits best?","Scintigraphy","Bitewing radiography","Teleradiography","Densitometry","Scintigraphy is useful for bone, salivary glands, thyroid gland and lymph nodes.",2],
+["O","Which technique would show the energy use of a brain region or a tumor?","PET","Ultrasound","Occlusal radiography","Mammography","PET with glucose displays how much energy the body uses in a specific area such as the brain or a tumor.",2],
+["O","A suspected loss of bone mineral content is best studied with:","Bone densitometry","Ultrasound of the soft tissues","Urine culture with antibiogram","Bitewing radiography","Bone densitometry measures BMD to detect potential pathology.",2],
+["P","Which question to a patient gives information on motivation and a likely attendance pattern?","How often do you go to the dentist?","Do you grind your teeth or bite your nails?","What are your favorite drinks and foods?","Have you had pain or clicking in the jaw joints?","Frequency of dental visits shows motivation and attendance, and may reveal patients who change their general dental practitioner often.",1],
+["P","Asking when the patient last saw a dentist and what was done may give clues about:","The diagnosis of the presenting complaint, for example a recent root canal treatment","The caries rate of the patient and the possible erosion of the teeth","The anxiety of the patient about dental treatment and its causes","The need for orthodontic treatment because of tooth appearance","Slide: it can give clues to the diagnosis of the presenting complaint, e.g. a recent RCT.",2],
+["P","How often and how long the patient brushes indicates:","Motivation and likely gingival condition","The caries rate and the level of erosion","Temporomandibular joint pathology","The need for orthodontic treatment","Brushing habits show motivation and the probable condition of the gums.",1],
+["P","Asking about pain or clicking from the jaw joints looks for:","Temporomandibular joint pathology","Dental anxiety before the treatment","Caries rate and erosion of the enamel","Motivation for orthodontic treatment","Slide: pain or clicking from the jaw joints = TMJ pathology.",1],
+["P","Grinding the teeth or biting the nails may suggest:","TMPDS and personality traits","Caries risk and tooth erosion","Poor motivation about oral hygiene","Previous root canal treatment","Slide: 'Do you grind your teeth or bite your nails?' (TMPDS, personality).",2],
+["P","Favorite drinks and foods are asked about to assess:","Caries rate and erosion","Gingival condition and motivation","Temporomandibular joint disease","Dental anxiety in the patient","Diet influences caries and erosion.",1],
+["P","'How do you feel about dental treatment?' explores:","Dental anxiety","Caries rate","TMJ pathology","Gingival condition","Slide: dental anxiety.",1],
+["P","'What do you think about the appearance of your teeth?' gives information on:","Motivation and need for orthodontic treatment","Caries rate and the level of erosion in the posterior teeth","Dental anxiety and fear of the dentist","Pathology of the temporomandibular joint","Slide: motivation, need for orthodontic treatment.",2],
+["P","During the physical examination the dentist should inspect:","The mouth and neck and also the face, arms and hands","The mouth and the teeth only","The mouth and the temporomandibular joints only","The mouth and the neck only","The aim is a comprehensive assessment beyond the oral cavity to detect signs of systemic disease.",1],
+["P","Which signs can provide relevant information about the health status of the patient?","General appearance, behavior, speech and body language","Only the radiographs and the laboratory results of the patient","Only the probing depth and the caries chart","Only the answers on the written form","Slide: general appearance, behavior, speech and body language provide relevant information.",1],
+["P","Palpation of the cervical lymph nodes in the extraoral examination looks for:","Cervical lymphadenopathy","Asymmetries of the face","Articular noises of the joint","Changes of color of the skin","Extraoral: inspection (asymmetries, color change, lumps), palpation (TMJ noises, cervical lymphadenopathy).",2],
+["P","Dentofacial deformities result from:","A lack of harmony between the maxilla and the mandible leading to malocclusion","A fracture of the crown or the root of a tooth","A craniofacial malformation present at birth in all cases","A lesion of the facial nerve on one side of the face","Slide: lack of harmony between maxilla and mandible, malocclusion and an associated aesthetic alteration.",2],
+["P","Mandibular retrognathism is:","A mandible positioned further back than normal, from underdevelopment","A forward extension or protrusion of the mandible with respect to the maxilla","A normal relation between maxilla and mandible","A deviation of the mandible to one side","Retrognathism = mandible further back. Prognathism = forward protrusion. Orthognathism = normal.",1],
+["P","Mandibular prognathism is:","A forward extension or protrusion of the mandible","An underdevelopment of the mandible placed backwards","A normal relation between both jaws","A narrowing of the maxilla","Prognathism = protrusion of the mandible.",1],
+["P","Facial disharmonies can cause:","Malocclusion, difficulties with mastication, TMJ disorders and tooth wear","Only an aesthetic alteration without functional effect","Only difficulties with speech and swallowing","Only an increase of the caries rate","Slide: aesthetic and functional alterations, including malocclusion, mastication problems, TMJ disorders and tooth wear.",2],
+["P","Crouzon syndrome is associated with:","Premature fusion of the cranial sutures, shortening of the skull and frontal bossing","Protruding eyes and an increase of the thyroid function with tremor, weight loss and sweating","Deviation of the mouth corner and difficulty closing the eye","Dryness and fissures at the lips from nutritional deficiency","It also causes severe dental crowding and malposition (orthodontic problems).",2],
+["P","Deviation of the corner of the mouth and difficulty closing the eye on one side suggest:","Facial palsy, affecting the facial nerve","A fracture of the mandibular condyle","Mandibular retrognathism","Crouzon syndrome","Facial palsy affects the facial nerve: voluntary movement of one side of the face. It may reveal a neurological disorder.",2],
+["P","Conjunctival pallor may indicate:","Anemia","Jaundice","Hyperthyroidism","A neurological disorder","Eyes: conjunctival pallor = anemia; yellowish sclerae = jaundice; protruding eyes = hyperthyroidism; drooping eyelid = neurological disorder.",1],
+["P","Protruding eyes may indicate:","Hyperthyroidism","Anemia","Jaundice","A neurological disorder","Proptosis suggests hyperthyroidism.",2],
+["P","Yellowish sclerae are a sign of:","Jaundice","Anemia","Hyperthyroidism","Facial palsy","Jaundice: yellowish sclerae (or skin).",1],
+["P","A drooping eyelid (ptosis) may point to:","A neurological disorder","Anemia","Jaundice","Hyperthyroidism","Slide table: drooping eyelid = neurological disorder.",2],
+["P","Which structures are included in the intraoral examination?","Lips, cheeks, palate, oropharynx, tongue, floor of mouth, gingiva, jaws, teeth and occlusion","Lips, eyelids, neck, ears and scalp","Teeth only, with probing and charting","Tongue and palate only, because they show systemic disease","Intraoral examination covers all the structures listed in the slide.",1],
+["P","An oral ulcer lasting more than how long requires further investigation?","3 weeks","3 days","10 days","3 months","Slide: any ulcer of more than 3 weeks' duration requires further investigation.",1],
+["P","Periodontal pockets deeper than what value indicate the need for a more thorough assessment?","5 mm","2 mm","3 mm","8 mm","Slide: pockets > 5 mm; the condition can be assessed rapidly with a periodontal probe.",2],
+["P","Herpetic stomatitis is caused by:","Herpes simplex virus type 1","Candida albicans fungal infection of the mouth","Nutritional deficiency","Bacterial plaque","Sores on the lips and around the mouth caused by the herpes simplex virus (type 1).",2],
+["P","Fissures radiating from the corners of the mouth, frequently with Candida albicans, are called:","Angular cheilitis","Cheilosis","Leukoplakia","Xerostomia","Angular cheilitis: fissures or cracks radiating from the corners of the mouth.",1],
+["P","Dryness, scaling and fissures of the lips linked to iron, vitamin B2, folate or B12 deficiency are called:","Cheilosis","Angular cheilitis","Herpetic stomatitis","Leukoplakia","Cheilosis is frequently associated with nutritional deficiencies.",2],
+["P","A white patch of the oral mucosa that cannot be removed by scraping is:","Leukoplakia","Herpetic stomatitis","Angular cheilitis","Xerostomia","Leukoplakia requires follow-up because of its potential for malignant transformation.",1],
+["P","Xerostomia is:","Dry mouth from decreased salivary production","A white patch that cannot be scraped off the oral mucosa","Fissures at the corners of the mouth","Inflammation of the gums caused by plaque","Xerostomia can be caused by medications and diseases including autoimmune and psychological disorders.",1],
+["P","Which description of gingivitis is correct?","Gum inflammation from bacterial plaque and calculus, with bleeding, swelling and redness","A progressive gum infection with loss of the bone around the teeth","A white patch of the gum that has a risk of malignancy","A dryness of the mouth with absence of saliva","Gingivitis: bleeding, swelling, redness, sensitivity to cold, bad breath. Periodontitis includes bone loss.",2],
+["P","Periodontitis differs from gingivitis because it involves:","Progressive infection and loss of bone around the teeth, possibly leading to tooth loss","Only a reversible inflammation of the gum, without any bone change, that heals after plaque removal","Only a fissure at the corner of the mouth","A reversible redness caused by the toothbrush","Periodontitis = progressive infection of the gums and bone loss.",2],
+["P","Which findings may suggest lip or oral cavity cancer?","A lump or thickening, or a white or red patch in the mouth","A generalized dryness of the lips in winter","A single bleeding point after brushing","A yellow plaque on the surface of the tongue","Slide: lump or thickening of lips, gums, etc.; white or red patch on gums, tongue or lining of the mouth.",2],
+["Q","At the start of the patient's visit, it is essential to:","Take a careful history, assess needs, and obtain valid consent for investigations and for the treatment plan","Start the treatment that relieves the pain first and then take the complete history of the patient afterwards if time allows","Obtain the consent only at the end of the treatment","Take the history only if the patient is over 60 years old","Four steps: history and risk assessment, needs agreed with the patient, consent for investigations, consent for the agreed treatment plan.",1],
+["Q","Which factor does surgical risk depend on?","Type and duration of the procedure and the patient's general health","Only the patient's age and weight","Only the opinion of the anesthetist","Only the cost of the equipment","Slide: general health, type, duration, degree of trauma, stress, urgency, practitioner's experience, available resources.",1],
+["Q","The aim of surgical risk assessment is to:","Identify factors that may increase the likelihood of complications during or after treatment","Decide which patients are treated first according to the urgency and the severity of their problem","Establish the final diagnosis before surgery","Replace the informed consent","Slide: identify factors that may increase the likelihood of complications.",1],
+["Q","Which procedure is low risk?","Scaling","Root canal treatment","Third molar extraction","Orthognathic surgery","Low risk: scaling, filling, sealants, fluoride, intraoral radiographs and routine local anesthesia.",1],
+["Q","Which procedure is of intermediate risk?","Placement of a single dental implant","Dental filling","Pit and fissure sealant","Resection of a tumor of the jaw","Intermediate: root canal, simple or surgical extraction, third molar extraction, single implant, biopsy.",2],
+["Q","Which procedure is high risk?","Orthognathic surgery","Biopsy","Simple tooth extraction","Fluoride application","High risk: orthognathic surgery, maxillofacial reconstruction after extensive trauma, resection of tumors, procedures under general anesthesia.",1],
+["Q","How does the risk of respiratory and cardiovascular complications change with anesthesia?","It generally increases as the level of consciousness decreases","It decreases as the level of consciousness decreases, since the patient is calmer","It is the same for local anesthesia and general anesthesia","It depends only on the dose of local anesthetic","Local anesthesia < conscious sedation < general anesthesia.",2],
+["Q","Which factor INCREASES surgical risk?","Increasing age","Appropriate monitoring","A planned treatment","A competent practitioner","Risk increased by age, medical treatments, surgical treatments, prolonged procedures, drug use. Reduced by planned treatment, non-invasive procedures, monitoring, safety measures, competent practitioner.",1],
+["Q","Which factor REDUCES surgical risk?","Appropriate monitoring and safety measures","Prolonged dental procedures","Recreational drug use","Increasing age","Risk is reduced by planned treatment, non-invasive procedures, monitoring, safety measures and a competent practitioner.",1],
+["Q","ASA stands for:","American Society of Anesthesiologists","American Standard of Anesthesia and Sedation","Association of Surgical Assessment","Anesthesia and Sedation Association","The ASA Physical Status Classification is a risk-stratification scoring system.",1],
+["Q","ASA I corresponds to:","A normal, healthy patient","A patient with mild systemic disease","A patient with severe disease that limits activity","A moribund patient","ASA I = normal healthy patient.",1],
+["Q","Which patient is ASA II?","A patient with well-controlled hypertension","A patient with uncontrolled diabetes","A patient with unstable angina","A patient not expected to live 24 hours","ASA II = mild systemic disease (well-controlled diabetes, asthma, hypertension or epilepsy), pregnancy, anxiety.",1],
+["Q","A pregnant patient is classified, according to the slides, as:","ASA II","ASA I","ASA III","ASA IV","Pregnancy and anxiety are listed in ASA II.",2],
+["Q","Uncontrolled diabetes is an example of:","ASA III","ASA II","ASA IV","ASA V","ASA III = severe systemic disease limiting activity but not incapacitating (uncontrolled hypertension or diabetes, severe asthma, stroke, frequent seizures).",2],
+["Q","ASA IV is defined as:","Incapacitating disease that is a constant threat to life","Severe systemic disease that limits activity but is not incapacitating","Mild systemic disease without functional limitation","A moribund patient not expected to live 24 hours","ASA IV examples in the slides: cancer, unstable angina, arrhythmia, recent cerebrovascular accident. According to the slides, recent myocardial infarct appears in both III and IV.",2],
+["Q","ASA V corresponds to:","A moribund patient not expected to live more than 24 hours with or without treatment","A patient with incapacitating disease who is a constant threat to life","A patient with severe disease who can still work","A patient with mild disease who is anxious","ASA V = moribund patient, not expected to survive 24 h with or without treatment.",1],
+["R","Dental care priority assessment determines which patients need more urgent care according to:","Severity, risk to overall health, pain, risk of progression and impact on oral function","The date on which the appointment was requested and the total time spent on the waiting list","The type of insurance that the patient has","The age of the patient only","Slide: severity of the condition, risk to overall health, pain, risk of progression, impact on oral function.",1],
+["R","The objective of priority assessment is to:","Allocate healthcare resources to the patients with the greatest clinical need","Reduce the cost of dental treatments","Classify the surgical risk of a patient","Record the history in the clinical file","Slide: allocate resources to patients with the greatest clinical need.",1],
+["R","Which case is a high priority?","Facial cellulitis","Active periodontitis","Routine check-up","Dental scaling","High: facial cellulitis, persistent bleeding, dentoalveolar trauma, severe uncontrolled pain.",1],
+["R","Which case is of intermediate priority?","Extensive dental caries","Persistent bleeding","Dentoalveolar trauma","Routine check-up","Intermediate: active periodontitis, extensive caries, oral lesions requiring follow-up.",2],
+["R","Which case is of low priority?","Routine check-up","Active periodontitis","Severe uncontrolled pain","Dentoalveolar trauma","Low priority: routine check-ups and dental scaling.",1],
+["R","A patient comes with severe uncontrolled pain. The priority is:","High","Intermediate","Low","Not classified","Severe uncontrolled pain is a high priority case.",1],
+["R","A patient has an oral lesion that requires follow-up. The priority is:","Intermediate","High","Low","None of the levels","Oral lesions requiring follow-up are intermediate priority.",2]
+];
+const QS=RAW.map((r,i)=>({id:i+1,s:r[0],q:r[1],c:r[2],w:[r[3],r[4],r[5]],e:r[6],l:r[7]}));
+
+</script>
+<script>
+
+(function(){
+const LET=['A','B','C','D'];
+const LVL={1:'Recall',2:'Understand',3:'Tricky'};
+const STAGES=[['1.1 Foundations', 'Systems, EBM, ethics'], ['1.2 Process', 'Prevention, prognosis, plan'], ['1.3 History', 'Anamnesis, examination'], ['1.4 Tests', 'Blood, urine, imaging'], ['1.5 Risk', 'ASA, priority']];
+const KEY='bio-U1-qb-v1';
+const app=document.getElementById('app');
+let store={done:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.done)store=s}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+const $=s=>document.querySelector(s);
+function esc(t){return String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function secName(k){return SECS.find(s=>s.k===k).n}
+function fmt(ms){const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+const isOk=it=>it.pick!==null&&it.opts[it.pick].ok;
+
+let mode='practice',scope='all',S=null,C=null,timer=null,resetAsk=false;
+
+const MODE_NOTE={
+ practice:'One question at a time. You see right away whether you were correct and read the explanation.',
+ exam:'No feedback until you finish. Move back and forth, flag questions, and watch the clock.',
+ cards:'The question on the front, the answer and its explanation on the back. Good for a last pass.'
+};
+
+function poolFor(sc){
+ if(sc==='all')return QS.slice();
+ if(sc==='weak')return QS.filter(q=>store.done[q.id]==='w');
+ return QS.filter(q=>q.s===sc);
+}
+
+/* ---------- HOME ---------- */
+function home(){
+ clearInterval(timer);S=null;C=null;
+ const weak=poolFor('weak').length;
+ if(scope==='weak'&&!weak)scope='all';
+ const tried=QS.filter(q=>store.done[q.id]).length;
+ const right=QS.filter(q=>store.done[q.id]==='c').length;
+ const rows=[{k:'all',n:'All sections'}].concat(SECS).map(s=>{
+  const p=poolFor(s.k),c=p.filter(q=>store.done[q.id]==='c').length;
+  return `<label class="scope"><input type="radio" name="scope" value="${s.k}" ${scope===s.k?'checked':''}><span class="sc-name">${esc(s.n)}</span><span class="sc-meta">${p.length} questions · ${c} answered correctly</span><span class="meter"><i style="width:${Math.round(c/p.length*100)}%"></i></span></label>`;
+ }).join('')+`<label class="scope"><input type="radio" name="scope" value="weak" ${scope==='weak'?'checked':''} ${weak?'':'disabled'}><span class="sc-name">My mistakes</span><span class="sc-meta">${weak?weak+' questions you last got wrong':'Nothing to review yet'}</span><span class="meter"><i style="width:${weak?Math.round(weak/QS.length*100):0}%;background:var(--eosin)"></i></span></label>`;
+ app.innerHTML=`
+ <p class="eyebrow">Health Care · Unit 1, Lessons 1.1 to 1.5</p>
+ <h1>Health Care Unit 1 Question Bank</h1>
+ <p class="lead">${QS.length} single-answer questions with an explanation for each one, built from the slides on healthcare foundations and evidence-based dentistry, prevention and prognosis, clinical history, complementary diagnostic tests, surgical risk (ASA) and care priority. Where the slides disagree with each other, the explanation says so. Use Exam mode to rehearse the real format.</p>
+ <div class="ribbon" aria-label="Regions covered">${STAGES.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+ <p class="cap">The topics covered. Progress so far: ${right} of ${QS.length} answered correctly${tried?`, ${tried} attempted`:''}.</p>
+ <p class="sec-title">1 · Mode</p>
+ <div class="seg" role="group" aria-label="Mode">
+  ${[['practice','Practice'],['exam','Exam'],['cards','Flashcards']].map(m=>`<button type="button" data-a="mode" data-v="${m[0]}" aria-pressed="${mode===m[0]}">${m[1]}</button>`).join('')}
+ </div>
+ <p class="mode-note" id="mnote">${MODE_NOTE[mode]}</p>
+ <p class="sec-title">2 · Scope</p>
+ <div class="scopes">${rows}</div>
+ <div class="start row between">
+  <button type="button" class="btn" data-a="start">Start</button>
+  ${resetAsk?`<span class="row"><span class="tag">Erase saved progress?</span><button type="button" class="btn ghost small" data-a="reset-yes">Erase</button><button type="button" class="btn ghost small" data-a="reset-no">Keep</button></span>`:`<button type="button" class="linkish" data-a="reset">Reset progress</button>`}
+ </div>`;
+}
+
+/* ---------- SESSION ---------- */
+function startSession(m,pool){
+ if(!pool.length)return;
+ S={mode:m,i:0,t0:Date.now(),ask:false,over:false,rf:'wrong',
+  list:shuffle(pool).map(q=>({q,opts:shuffle([{t:q.c,ok:true}].concat(q.w.map(t=>({t,ok:false})))),pick:null,flag:false}))};
+ clearInterval(timer);
+ if(m==='exam'){timer=setInterval(()=>{const e=$('#clock');if(e)e.textContent=fmt(Date.now()-S.t0)},1000)}
+ quiz();
+}
+
+function quiz(){
+ const ex=S.mode==='exam',it=S.list[S.i],q=it.q,n=S.list.length;
+ const ans=it.pick!==null,reveal=!ex&&ans;
+ const nDone=S.list.filter(x=>x.pick!==null).length;
+ const good=S.list.filter(isOk).length,bad=nDone-good;
+ const opts=it.opts.map((o,k)=>{
+  let cls='opt';
+  if(ex&&it.pick===k)cls+=' sel';
+  if(reveal){if(o.ok)cls+=' ok';else if(it.pick===k)cls+=' bad';else cls+=' dim'}
+  return `<li><button type="button" class="${cls}" data-a="pick" data-i="${k}" ${reveal?'disabled':''}><span class="l">${LET[k]}</span><span>${esc(o.t)}</span></button></li>`;
+ }).join('');
+ let fb='';
+ if(reveal){
+  const ok=isOk(it);
+  fb=`<div class="fb ${ok?'good':'miss'}" role="status"><strong>${ok?'Correct':'Not quite'}</strong>${ok?'':`<p><b>Answer:</b> ${esc(q.c)}</p>`}<p>${esc(q.e)}</p></div>`;
+ }
+ const last=S.i===n-1;
+ let foot;
+ if(ex){
+  const un=n-nDone;
+  foot=`<div class="row between foot">
+   <span class="row"><button type="button" class="btn ghost" data-a="prev" ${S.i===0?'disabled':''}>Previous</button><button type="button" class="btn ghost" data-a="next" ${last?'disabled':''}>Next</button></span>
+   <span class="row"><button type="button" class="btn ghost small ${it.flag?'flagged':''}" data-a="flag" aria-pressed="${it.flag}">${it.flag?'Flagged':'Flag'}</button><button type="button" class="btn small" data-a="finish">Finish exam</button></span>
+  </div>
+  ${S.ask?`<div class="warn" role="alert"><p>${un?`You left ${un} question${un>1?'s':''} unanswered. They will count as wrong.`:'All questions answered.'} Finish and see your results?</p><div class="row"><button type="button" class="btn small" data-a="finish-yes">Finish</button><button type="button" class="btn ghost small" data-a="finish-no">Keep going</button></div></div>`:''}
+  <div class="nav" aria-label="Question navigator">${S.list.map((x,k)=>`<button type="button" data-a="jump" data-i="${k}" class="${x.pick!==null?'a':''} ${x.flag?'f':''} ${k===S.i?'c':''}" aria-label="Question ${k+1}${x.flag?', flagged':''}${x.pick!==null?', answered':''}">${k+1}</button>`).join('')}</div>`;
+ }else{
+  foot=`<div class="row between foot"><button type="button" class="linkish" data-a="home">Quit</button><button type="button" class="btn" data-a="${last?'finish-yes':'next'}" ${ans?'':'disabled'}>${last?'See results':'Next question'}</button></div>`;
+ }
+ app.innerHTML=`
+ <div class="topbar"><span class="tag">Question ${S.i+1} of ${n} · <b>${esc(secName(q.s))}</b></span>
+  ${ex?`<span class="clock" id="clock">${fmt(Date.now()-S.t0)}</span>`:`<span class="score" aria-label="Score so far">✓ ${good} · ✗ ${bad}</span>`}</div>
+ <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${ex?nDone:S.i+(ans?1:0)}"><i style="width:${(ex?nDone:S.i+(ans?1:0))/n*100}%"></i></div>
+ <div class="qtext" id="q"><h2>${esc(q.q)}</h2><span class="lvl">${LVL[q.l]}</span></div>
+ <ul class="opts">${opts}</ul>${fb}${foot}`;
+ window.scrollTo(0,0);
+}
+
+function pick(k){
+ const it=S.list[S.i];
+ if(S.mode==='practice'){
+  if(it.pick!==null)return;
+  it.pick=k;store.done[it.q.id]=it.opts[k].ok?'c':'w';save();
+ }else{it.pick=k}
+ quiz();
+}
+
+function finish(){
+ clearInterval(timer);
+ S.list.forEach(it=>{if(S.mode==='exam'){store.done[it.q.id]=isOk(it)?'c':'w'}});
+ save();S.end=Date.now();S.over=true;results();
+}
+
+/* ---------- RESULTS ---------- */
+function results(){
+ const L=S.list,n=L.length,ok=L.filter(isOk).length,pct=Math.round(ok/n*100);
+ const verdict=pct>=85?'Exam-ready on this set. Keep the weak spots fresh.':pct>=70?'Solid base. Tighten the sections marked in pink.':'Keep drilling. Redo your mistakes, then try again.';
+ const secs=SECS.map(s=>{const l=L.filter(x=>x.q.s===s.k);if(!l.length)return '';const c=l.filter(isOk).length,p=Math.round(c/l.length*100);
+  return `<div class="brow"><span>${esc(s.n)}</span><span class="num">${c}/${l.length}</span><span class="meter"><i class="${p<70?'low':''}" style="width:${p}%"></i></span></div>`}).join('');
+ const wrong=L.filter(x=>!isOk(x));
+ const shown=S.rf==='wrong'?wrong:L;
+ const rev=shown.map(it=>{const k=L.indexOf(it);
+  const yours=it.pick===null?'<b>No answer</b>':`<b>${esc(it.opts[it.pick].t)}</b>`;
+  return `<article class="item"><span class="tag">Question ${k+1} · ${esc(secName(it.q.s))}</span><p class="q">${esc(it.q.q)}</p>
+  ${isOk(it)?'':`<p class="yours">Your answer: ${yours}</p>`}<p class="right">Correct: <b>${esc(it.q.c)}</b></p><p class="ex">${esc(it.q.e)}</p></article>`}).join('');
+ app.innerHTML=`
+ <p class="eyebrow">${S.mode==='exam'?'Exam':'Practice'} complete · ${fmt(S.end-S.t0)}</p>
+ <div class="big">${ok}<small> / ${n}</small></div>
+ <h2 style="margin-top:8px">${pct}% · ${verdict}</h2>
+ <div class="row start"><button type="button" class="btn" data-a="retry" ${wrong.length?'':'disabled'}>Redo my ${wrong.length} mistake${wrong.length===1?'':'s'}</button><button type="button" class="btn ghost" data-a="home">Back to start</button></div>
+ <p class="sec-title">By section</p><div class="breakdown">${secs}</div>
+ <p class="sec-title">Review</p>
+ <div class="row"><button type="button" class="btn small ${S.rf==='wrong'?'':'ghost'}" data-a="rf" data-v="wrong">Mistakes (${wrong.length})</button><button type="button" class="btn small ${S.rf==='all'?'':'ghost'}" data-a="rf" data-v="all">All questions</button></div>
+ <div class="rev">${rev||'<p class="lead">No mistakes in this run.</p>'}</div>`;
+ window.scrollTo(0,0);
+}
+
+/* ---------- FLASHCARDS ---------- */
+function cards(pool){
+ if(!pool.length)return;
+ C={list:shuffle(pool),i:0,f:false};renderCard();
+}
+function renderCard(){
+ const q=C.list[C.i],n=C.list.length;
+ app.innerHTML=`
+ <div class="topbar"><span class="tag">Card ${C.i+1} of ${n} · <b>${esc(secName(q.s))}</b></span><button type="button" class="linkish" data-a="home">Back to start</button></div>
+ <div class="bar"><i style="width:${(C.i+1)/n*100}%"></i></div>
+ <button type="button" class="card ${C.f?'back':''}" id="card" data-a="flip" aria-live="polite">
+  ${C.f?`<span class="side">Answer</span><span class="ans">${esc(q.c)}</span><span class="ex">${esc(q.e)}</span>`:`<span class="side">Question</span><h2>${esc(q.q)}</h2>`}
+ </button>
+ <p class="hint">Tap the card or press Space to flip. Arrow keys move between cards.</p>
+ <div class="row between foot"><button type="button" class="btn ghost" data-a="cprev" ${C.i===0?'disabled':''}>Previous</button><button type="button" class="btn" data-a="cnext" ${C.i===n-1?'disabled':''}>Next card</button></div>`;
+}
+
+/* ---------- EVENTS ---------- */
+app.addEventListener('change',e=>{if(e.target.name==='scope')scope=e.target.value});
+app.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
+ const a=b.dataset.a,v=b.dataset.v,i=b.dataset.i!==undefined?+b.dataset.i:null;
+ switch(a){
+  case 'mode':mode=v;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===mode)));$('#mnote').textContent=MODE_NOTE[mode];break;
+  case 'start':{const p=poolFor(scope);if(mode==='cards')cards(p);else startSession(mode,p);break}
+  case 'reset':resetAsk=true;home();break;
+  case 'reset-no':resetAsk=false;home();break;
+  case 'reset-yes':store={done:{}};save();resetAsk=false;home();break;
+  case 'pick':pick(i);break;
+  case 'next':if(S.i<S.list.length-1){S.i++;S.ask=false;quiz()}break;
+  case 'prev':if(S.i>0){S.i--;S.ask=false;quiz()}break;
+  case 'jump':S.i=i;S.ask=false;quiz();break;
+  case 'flag':S.list[S.i].flag=!S.list[S.i].flag;quiz();break;
+  case 'finish':S.ask=true;quiz();break;
+  case 'finish-no':S.ask=false;quiz();break;
+  case 'finish-yes':finish();break;
+  case 'home':home();break;
+  case 'rf':S.rf=v;results();break;
+  case 'retry':startSession('practice',S.list.filter(x=>!isOk(x)).map(x=>x.q));break;
+  case 'flip':C.f=!C.f;renderCard();break;
+  case 'cnext':if(C.i<C.list.length-1){C.i++;C.f=false;renderCard()}break;
+  case 'cprev':if(C.i>0){C.i--;C.f=false;renderCard()}break;
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(S&&!S.over&&$('#q')){
+  const k='1234'.indexOf(e.key),k2='abcd'.indexOf(e.key.toLowerCase());
+  const idx=k>-1?k:k2;
+  if(idx>-1&&idx<4){pick(idx);return}
+  if(e.key==='ArrowRight'){const nx=S.list[S.i].pick!==null||S.mode==='exam';if(nx&&S.i<S.list.length-1){S.i++;S.ask=false;quiz()}}
+  if(e.key==='ArrowLeft'&&S.mode==='exam'&&S.i>0){S.i--;S.ask=false;quiz()}
+ }else if(C&&$('#card')){
+  if(e.key===' '&&document.activeElement===document.body){e.preventDefault();C.f=!C.f;renderCard()}
+  if(e.key==='ArrowRight'&&C.i<C.list.length-1){C.i++;C.f=false;renderCard()}
+  if(e.key==='ArrowLeft'&&C.i>0){C.i--;C.f=false;renderCard()}
+ }
+});
+home();
+})();
+
+
+</script>
