@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biomaterials Finals Hub</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1c2530;--mut:#66727f;--line:#ddd8cc;--acc:#0f766e;--accbg:#d8f0ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161c;--card:#19212a;--ink:#e8edf2;--mut:#93a0ad;--line:#2b3641;--acc:#4fd1c2;--accbg:#12332f}}
+:root[data-theme="dark"]{--bg:#10161c;--card:#19212a;--ink:#e8edf2;--mut:#93a0ad;--line:#2b3641;--acc:#4fd1c2;--accbg:#12332f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.eb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--mut);padding:6px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accbg);color:var(--acc)}
+h1{font-size:28px;line-height:1.2;margin:10px 0 6px}.lead{color:var(--mut);margin:0 0 18px}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:24px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.card h2{margin:0 0 2px;font-size:18px}.card p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns a{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 12px;border:1.5px solid var(--acc);color:var(--acc)}
+.btns a.p{background:var(--acc);color:#fff}
+:root:not([data-theme="light"]) .btns a.p{color:#07211e}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--mut);font-size:15px}
+ol{margin:0;padding-left:22px}ol li{margin-bottom:6px}
+[lang-fr]{display:none}body.fr [lang-en]{display:none}body.fr [lang-fr]{display:revert}
+</style></head><body><main>
+<div class="top"><p class="eb">Dental Biomaterials · Lessons 6 to 12</p>
+<div class="lang" role="group" aria-label="Language"><button id="en" aria-pressed="true">EN</button><button id="fr" aria-pressed="false">FR</button></div></div>
+<h1><span lang-en>Finals revision hub</span><span lang-fr>Révisions des finals</span></h1>
+<p class="lead"><span lang-en>One page for the seven new lessons. For each series: the multiple-choice question bank (4 options, explanation after each answer) and the open questions (write, compare, tick the key points).</span><span lang-fr>Une page pour les sept nouveaux cours. Pour chaque série : la banque de QCM (4 choix, explication après chaque réponse) et les questions ouvertes (écrire, comparer, cocher les points clés).</span></p>
+
+<h3><span lang-en>Series</span><span lang-fr>Séries</span></h3>
+<div class="card"><h2>L06 · <span lang-en>Elastomeric impression materials</span><span lang-fr>Élastomères d'empreinte</span></h2><p><span lang-en>Polysulfides, polyethers, silicones.</span><span lang-fr>Polysulfures, polyéthers, silicones.</span></p><div class="btns"><a class="p" href="bio_L06_Elastomers_MCQ.html">MCQ · 57</a><a href="bio_L06_Elastomers_Open.html"><span lang-en>Open · 12</span><span lang-fr>Ouvertes · 12</span></a></div></div>
+<div class="card"><h2>L07 · <span lang-en>Dental adhesion</span><span lang-fr>Adhésion dentaire</span></h2><p><span lang-en>Enamel, dentine, generations, bonding between materials.</span><span lang-fr>Émail, dentine, générations, collage entre matériaux.</span></p><div class="btns"><a class="p" href="bio_L07_Adhesion_MCQ.html">MCQ · 71</a><a href="bio_L07_Adhesion_Open.html"><span lang-en>Open · 19</span><span lang-fr>Ouvertes · 19</span></a></div></div>
+<div class="card"><h2>L08 · <span lang-en>Composite resins</span><span lang-fr>Résines composites</span></h2><p><span lang-en>Composition, classification, polymerization, properties.</span><span lang-fr>Composition, classification, polymérisation, propriétés.</span></p><div class="btns"><a class="p" href="bio_L08_Composites_MCQ.html">MCQ · 71</a><a href="bio_L08_Composites_Open.html"><span lang-en>Open · 16</span><span lang-fr>Ouvertes · 16</span></a></div></div>
+<div class="card"><h2>L09-L10 · <span lang-en>Dental cements</span><span lang-fr>Ciments dentaires</span></h2><p><span lang-en>Zinc phosphate, ZOE, calcium hydroxide, polycarboxylate, glass ionomer, resin cements.</span><span lang-fr>Phosphate de zinc, ZOE, hydroxyde de calcium, polycarboxylate, verre ionomère, ciments résine.</span></p><div class="btns"><a class="p" href="bio_L0910_Cements_MCQ.html">MCQ · 92</a><a href="bio_L0910_Cements_Open.html"><span lang-en>Open · 23</span><span lang-fr>Ouvertes · 23</span></a></div></div>
+<div class="card"><h2>L11 · <span lang-en>Polymers</span><span lang-fr>Polymères</span></h2><p><span lang-en>Structure, polymerization stages, denture resins, relining.</span><span lang-fr>Structure, stades de polymérisation, résines de prothèse, rebasage.</span></p><div class="btns"><a class="p" href="bio_L11_Polymers_MCQ.html">MCQ · 68</a><a href="bio_L11_Polymers_Open.html"><span lang-en>Open · 14</span><span lang-fr>Ouvertes · 14</span></a></div></div>
+<div class="card"><h2>L12 · <span lang-en>Metallurgy</span><span lang-fr>Métallurgie</span></h2><p><span lang-en>Pure metals, alloys, gold, Cr-Ni and Cr-Co, steel.</span><span lang-fr>Métaux purs, alliages, or, Cr-Ni et Cr-Co, aciers.</span></p><div class="btns"><a class="p" href="bio_L12_Metallurgy_MCQ.html">MCQ · 92</a><a href="bio_L12_Metallurgy_Open.html"><span lang-en>Open · 20</span><span lang-fr>Ouvertes · 20</span></a></div></div>
+
+<h3><span lang-en>Tools</span><span lang-fr>Outils</span></h3>
+<div class="card"><h2><span lang-en>Comparison sheet</span><span lang-fr>Fiche de comparaisons</span></h2><p><span lang-en>The tables to know by heart, with a Test mode that hides the answers.</span><span lang-fr>Les tableaux à connaître par cœur, avec un mode Test qui masque les réponses.</span></p><div class="btns"><a class="p" href="bio_Comparison_Sheet.html"><span lang-en>Open the sheet</span><span lang-fr>Ouvrir la fiche</span></a></div></div>
+<div class="card"><h2><span lang-en>Lessons 1 to 5</span><span lang-fr>Cours 1 à 5</span></h2><p><span lang-en>Question bank and game for the first five lessons.</span><span lang-fr>Banque de questions et jeu pour les cinq premiers cours.</span></p><div class="btns"><a href="bio_index.html"><span lang-en>Lessons 1-5 hub</span><span lang-fr>Page des cours 1-5</span></a></div></div>
+
+<h3><span lang-en>Suggested routine</span><span lang-fr>Routine conseillée</span></h3>
+<ol>
+<li><span lang-en>MCQ in Practice mode, one section at a time, and read each explanation.</span><span lang-fr>QCM en mode Pratique, une section à la fois, en lisant chaque explication.</span></li>
+<li><span lang-en>Redo only your mistakes until the list is empty.</span><span lang-fr>Refaire seulement les erreurs jusqu'à vider la liste.</span></li>
+<li><span lang-en>Open questions: write the answer in English first, then compare and tick.</span><span lang-fr>Questions ouvertes : écrire d'abord la réponse en anglais, puis comparer et cocher.</span></li>
+<li><span lang-en>Comparison sheet in Test mode for the numbers and the differences.</span><span lang-fr>Fiche de comparaisons en mode Test pour les chiffres et les différences.</span></li>
+<li><span lang-en>The day before: one Exam-mode round per series.</span><span lang-fr>La veille : une série en mode Examen par cours.</span></li>
+</ol>
+<h3><span lang-en>Good to know</span><span lang-fr>Bon à savoir</span></h3>
+<p class="note"><span lang-en>Questions follow the slides. Where two slides disagree (visible light range, eutectoid temperature, bulk-fill thickness, noble metals list), the explanation says so. Progress is saved in your browser on this device only.</span><span lang-fr>Les questions suivent les slides. Quand deux slides se contredisent (plage de lumière visible, température eutectoïde, épaisseur du bulk-fill, liste des métaux nobles), l'explication le signale. La progression est enregistrée dans le navigateur de cet appareil uniquement.</span></p>
+</main>
+<script>
+(function(){var b=document.body;function set(f){b.classList.toggle('fr',f);document.documentElement.lang=f?'fr':'en';document.getElementById('en').setAttribute('aria-pressed',!f);document.getElementById('fr').setAttribute('aria-pressed',f);try{localStorage.setItem('bio-lang',f?'fr':'en')}catch(e){}}
+var s=null;try{s=localStorage.getItem('bio-lang')}catch(e){}
+set(s==='fr');document.getElementById('en').onclick=function(){set(false)};document.getElementById('fr').onclick=function(){set(true)};})();
+</script></body></html>

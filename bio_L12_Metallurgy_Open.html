@@ -1,0 +1,269 @@
+<title>Metallurgy Open Questions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one calm column. Write first, reveal the model answer, tick the key points you covered. Same indigo and eosin palette as the multiple-choice banks. */
+:root{
+  --bg:#FAF6FA; --surface:#FFFFFF; --fg:#241B35; --muted:#6B5F7E; --line:#E4DBEA;
+  --hema:#3A2E8C; --hema-ink:#FFFFFF; --hema-soft:#ECE8F8; --eosin:#C42E79;
+  --ok:#17694A; --ok-bg:#E1F3EA; --bad:#A8231B; --bad-bg:#FBE6E3;
+  --f-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --f-body:'Public Sans',system-ui,-apple-system,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#130F1D; --surface:#1D1830; --fg:#EEE9F7; --muted:#A79BBD; --line:#352C4E;
+    --hema:#A99BFF; --hema-ink:#150F2E; --hema-soft:#2A2350; --eosin:#F26CA9;
+    --ok:#5CD6A0; --ok-bg:#123628; --bad:#FF8A80; --bad-bg:#3A1A1E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#130F1D; --surface:#1D1830; --fg:#EEE9F7; --muted:#A79BBD; --line:#352C4E;
+  --hema:#A99BFF; --hema-ink:#150F2E; --hema-soft:#2A2350; --eosin:#F26CA9;
+  --ok:#5CD6A0; --ok-bg:#123628; --bad:#FF8A80; --bad-bg:#3A1A1E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg); font:16px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:20px 56px;
+}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6.4vw,42px);line-height:1.08;letter-spacing:-.01em;margin:6px 0 10px}
+h2{font-size:clamp(19px,4.4vw,24px);line-height:1.3;font-weight:600}
+h3{font-size:15px;font-weight:600}
+p{margin:0}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--eosin)}
+.lead{color:var(--muted);max-width:60ch}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--eosin);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:22px 0 26px;padding:0;list-style:none}
+.steps li{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--hema);border-radius:8px;padding:8px 10px;min-width:0}
+.steps li:nth-child(2){border-top-color:color-mix(in srgb,var(--hema) 65%,var(--line))}
+.steps li:nth-child(3){border-top-color:var(--eosin)}
+.steps b{display:block;font-family:var(--f-display);font-size:15px}
+.steps span{font-size:13px;color:var(--muted)}
+.sec-title{margin:26px 0 10px;font:500 12px var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.scopes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.scope{display:block;position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;min-width:0}
+.scope input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.scope:has(input:checked){border-color:var(--hema);background:var(--hema-soft)}
+.scope:has(input:focus-visible){outline:3px solid var(--eosin);outline-offset:2px}
+.scope:has(input:disabled){opacity:.5;cursor:not-allowed}
+.sc-name{display:block;font-weight:600;line-height:1.3}
+.sc-meta{display:block;font-size:13px;color:var(--muted);margin:2px 0 7px}
+.meter{display:block;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--hema);border-radius:3px}
+.meter i.low{background:var(--eosin)}
+.opt-line{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px}
+.opt-line input{width:18px;height:18px;accent-color:var(--hema)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--hema);background:var(--hema);color:var(--hema-ink);border-radius:11px;padding:12px 20px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--hema)}
+.btn.small{padding:8px 13px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.between{justify-content:space-between}
+.start{margin-top:24px}
+.linkish{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-size:14px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tag{font:500 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tag b{color:var(--eosin);font-weight:500}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--hema);transition:width .25s}
+.qtext{margin-bottom:16px}
+textarea{display:block;width:100%;min-height:170px;resize:vertical;font:inherit;line-height:1.5;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea:focus-visible{border-color:var(--hema)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.foot{margin-top:18px}
+.model{margin-top:20px;background:var(--hema-soft);border:1.5px solid var(--hema);border-radius:14px;padding:16px 18px;display:grid;gap:8px}
+.model .lab{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--eosin)}
+.pts{margin-top:16px;display:grid;gap:8px}
+.pt{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;line-height:1.45}
+.pt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ok)}
+.pt:has(input:checked){border-color:var(--ok);background:var(--ok-bg)}
+.pt:has(input:focus-visible){outline:3px solid var(--eosin);outline-offset:2px}
+.sc-line{margin-top:12px;font:500 14px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.big{font-family:var(--f-display);font-size:clamp(54px,16vw,88px);line-height:1;font-weight:700;color:var(--hema);font-variant-numeric:tabular-nums}
+.big small{font-size:.4em;color:var(--muted);font-weight:600}
+.breakdown{display:grid;gap:10px;margin-top:6px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.brow .meter{grid-column:1/-1;height:7px}
+.num{font:500 13px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.rev{display:grid;gap:12px;margin-top:12px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+.item .q{font-weight:600}
+.item .ex{font-size:14.5px;color:var(--muted)}
+.item .miss b{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+
+<script>
+const SECS=[
+ {k:'A',n:'Lesson 12 · Pure metals: definition and classification'},
+ {k:'B',n:'Lesson 12 · Crystal structure and crystallization'},
+ {k:'C',n:'Lesson 12 · Metallic alloys'},
+ {k:'D',n:'Lesson 12 · Gold and precious alloys'},
+ {k:'E',n:'Lesson 12 · Non-precious alloys: Cr-Ni and Cr-Co'},
+ {k:'F',n:'Lesson 12 · Steel and stainless steel'}
+];
+
+/* open */
+const RAW=[
+['A',"Define a metal and list its main properties.","A metal is electropositive, so it tends to lose electrons and become a positive ion. It is a good conductor of heat and electricity, has a grey colour (except gold and copper), is shiny when polished, and is hard, opaque and dense. It has a crystalline structure with atoms joined by metallic bonds and is solid at room temperature, except mercury.",["Electropositive, loses electrons","Good conductor of heat and electricity","Shiny, hard, opaque, dense; grey except gold and copper","Crystalline structure with metallic bonds; solid at room temperature except mercury"]],
+['A',"Distinguish noble, precious, semi-precious and base metals.","Noble metals are inert, resistant to corrosion and chemically stable (Au, Pt, Pd, Ag). A precious metal has intrinsic value and is a noble metal. A semi-precious metal does not have a pre-established composition. A base metal, also called non-precious or non-noble, has a great capacity to react with its surroundings.",["Noble: inert, corrosion resistant, stable (Au, Pt, Pd, Ag)","Precious: intrinsic value","Semi-precious: no pre-established composition","Base: reacts with the surroundings"]],
+['A',"Explain how metals are classified by melting point, ease of plastic deformation and density.","By melting point, high-fusion metals (Au, Ag, Fe, Co, Ni, Cu, Pt) differ from low-fusion ones below 500 °C (Al, Cd, Zn, Sn, Ga, Hg, Pb). By plastic deformation, metals with a face-centered cubic structure deform easily, while those with a hexagonal structure are difficult to deform. By density, light metals are under 5 g/cm3 (Al, Ba, Be, Ca, Mg, Ti) and heavy metals are over 5 g/cm3.",["High fusion versus low fusion (<500 °C)","FCC easy to deform; hexagonal difficult","Light <5 g/cm3 versus heavy >5 g/cm3","At least one example per group"]],
+['B',"Compare the three crystal systems of dental metals.","Body-centered cubic is characterized by resistance (alpha and beta Fe, Cr, V, W, Ta, Mo). Face-centered cubic is characterized by plastic deformation, ductility and malleability (gamma Fe, Au, Ag, Cu, Ni). Hexagonal closely packed is characterized by resistance to plastic deformation (Be, Zn, Co, Mg).",["BCC: resistance","FCC: ductility and malleability","HCP: resistance to plastic deformation","Examples of metals for each system"]],
+['B',"Describe the crystallization process of a pure metal.","Crystallization happens in two stages, nuclei formation and crystal growth, as atoms go from a disordered liquid to an ordered solid. The crystals grow in three dimensions along preferred directions, giving a fir-tree shape called a dendrite. As the liquid decreases the dendrites obstruct each other and give irregular crystals called grains, separated by grain boundaries, which are amorphous regions of mismatch.",["Two stages: nuclei formation and crystal growth","Dendrites grow in preferred directions","Irregular crystals are called grains","Grain boundaries are amorphous mismatch regions"]],
+['B',"Compare fast cooling and slow cooling of a metal.","Fast cooling produces many crystal seeds (impurities and nuclei of other metals), so there are more, smaller grains and a more resistant metal. Slow cooling gives few or no nuclei, so there are fewer, bigger grains and a less resistant metal.",["Fast: more and smaller grains","Fast: more resistant metal","Slow: fewer and bigger grains","Slow: less resistant metal"]],
+['C',"Define a metallic alloy and classify alloys according to their miscibility in the solid state.","An alloy is a mixture of two or more metals (binary, ternary or quaternary). Alloys totally soluble in the solid state form a solid solution, which can be ordered, disordered or interstitial. Alloys totally non-soluble form a eutectic solution, and partially soluble alloys form intermetallic compounds.",["Mixture of two or more metals","Totally soluble: solid solution","Totally non-soluble: eutectic","Partially soluble: intermetallic compounds"]],
+['C',"Describe the three types of solid solution.","In a disordered solid solution, atoms of similar size randomly fill the lattice sites. In an ordered solid solution (superstructure), atoms occupy definite positions and form a superlattice. In an interstitial solid solution the atoms differ substantially in size, so the smaller ones occupy the interstices of the lattice of the other metal.",["Disordered: similar size, random sites","Ordered: definite positions, superlattice","Interstitial: very different sizes","Small atoms in the interstices"]],
+['C',"List the requirements of a metal alloy for casting in fixed or removable prosthesis.","The alloy must be biocompatible, non-toxic, non-allergenic and non-carcinogenic, with good resistance to corrosion, rigidity, fracture resistance and mechanical resistance. It needs enough ductility and hardness for finishing and polishing, ease of casting (high density and good fluidity), ease of welding and an acceptable price.",["Biocompatible, non-toxic, non-allergenic, non-carcinogenic","Corrosion resistance, rigidity and mechanical resistance","Ductility and hardness for polishing","Ease of casting and welding; acceptable price"]],
+['D',"Describe the properties of pure gold and why it is alloyed.","Pure gold has a shiny yellow aspect, is very ductile, malleable and very soft, conducts heat and electricity and has a thermal expansion coefficient similar to the tooth. It is inert and does not react with habitual acids or oxygen. It is biocompatible and has cohesion capacity, but it is alloyed with Ag, Pt, Pd, Cu, Zn or In to improve its resistance and hardness.",["Very ductile, malleable, soft","Inert: no reaction with acids or oxygen","Biocompatible, cohesive for direct restorations","Alloyed to improve resistance and hardness"]],
+['D',"Explain the carat system for the nobility of gold alloys.","A carat is the unit of purity in 24 parts of a gold alloy. 24-carat gold is 99.9% pure gold, 18-carat gold is 18 parts gold plus 6 parts of another metal (75% gold), and 12-carat gold is 12 parts gold plus 12 parts of another metal. Purity can also be given in parts per thousand, where pure gold has 1000.",["1 carat = 1/24 of the alloy","24 carat = 99.9% gold","18 carat = 75% gold","Per thousand: pure gold = 1000"]],
+['D',"Compare the four types of gold alloys and give the use of each.","Type I (soft, 83% noble metals) is used for direct restorations and is easy to polish. Type II (medium, 78%) is used for inlays. Type III (hard, 75%) is used for crowns and short bridges. Type IV (extrahard, 70%) is used for RPP structures and long bridges. Resistance and hardness increase from I to IV, while ductility decreases.",["I: soft, 83%, direct restorations","II: medium, 78%, inlays","III: hard, 75%, crowns and short bridges","IV: extrahard, 70%, RPP and long bridges"]],
+['E',"List the physical and manipulation characteristics of non-precious dental alloys.","They have high hardness and are difficult to polish, so electrolytic polishing is needed. Their low density makes casting more difficult but gives lighter structures. They have low ductility, so they cannot be polished in the mouth, and they resist plastic deformation during the ceramic baking. The main metals are cobalt, chromium, nickel and molybdenum.",["High hardness, electrolytic polishing","Low density: casting difficulty, light structures","Low ductility","Resistant to deformation during ceramic baking"]],
+['E',"What requirements must an alloy fulfil to be covered with ceramic?","The alloy must have a coefficient of thermal expansion similar to the ceramic, a high fusion temperature and a high elastic modulus. It must be non-toxic, must not provoke changes in the ceramic, must not be too thick and must not suffer deformation during the baking of the ceramic.",["CTE similar to the ceramic","High fusion temperature and high elastic modulus","Non-toxic; no changes in the ceramic","Not too thick; no deformation during baking"]],
+['E',"Describe the composition, properties and biological risks of chromium-nickel alloys.","Cr-Ni alloys are a solid solution with Cr 10-25% and Ni 60-80%. They have low ductility, are very hard, have a high proportional limit and a high elastic modulus, which allows long-span bridges and thin metal layers. They fuse at 1050-1350 °C, have a density of 8 g/cm3 and resist corrosion thanks to chromium passivation. Cr and Ni are allergenic, and beryllium is carcinogenic if aspirated.",["Cr 10-25% and Ni 60-80%","Low ductility, very hard, high EM","Fusion 1050-1350 °C; density 8 g/cm3","Cr and Ni allergenic; Be carcinogenic if aspirated"]],
+['E',"Describe the cobalt-chromium alloys used for removable partial prostheses.","Cr-Co alloys contain Co 35-65%, Cr 20-35% and up to 30% Ni, with Mo, W, Mn, Si and up to 4% carbon. They have a very high elastic modulus, about double that of gold, a high proportional limit and high hardness. Their fusion interval is 1250-1400 °C, their casting shrinkage is greater than in Cr-Ni and is compensated by the expansion of the lining, and their low density makes light frameworks. In case of allergy, gold-rich or silver-palladium alloys may be used.",["Co 35-65%, Cr 20-35%","Very high EM (double gold), high PL, high hardness","Fusion 1250-1400 °C; casting shrinkage compensated by the lining","Low density; alternatives if allergic"]],
+['F',"Define steel and list its applications in dentistry.","Steel is an iron-carbon alloy in which the carbon content is less than 2%. In orthodontics it is used for wires, ligatures, springs, retainers, bands, brackets and microscrews. In prosthodontics it serves for wires and temporary crowns, in surgery for ligatures, splints, osteosynthesis plates and screws and suture needles, and in conservative dentistry for pins and posts.",["Iron-carbon alloy with C below 2%","Orthodontics: wires, bands, brackets","Surgery: splints, plates, screws, needles","Conservative: pins and posts"]],
+['F',"Describe the phases of the iron-carbon phase diagram: austenite, ferrite, cementite and pearlite.","Austenite is a solid solution of carbon in gamma iron with a face-centered cubic structure. Ferrite is a very dilute solution of carbon in alpha iron (up to 0.02% C), soft, ductile and magnetic. Cementite is Fe3C, an intermetallic compound, hard and brittle. Pearlite is the intimate joining of ferrite and cementite at 0.8% carbon.",["Austenite: C in gamma iron, FCC","Ferrite: up to 0.02% C, soft, ductile, magnetic","Cementite: Fe3C, hard, brittle","Pearlite: ferrite + cementite at 0.8% C"]],
+['F',"Explain the eutectoid point and the difference between hypoeutectoid and hypereutectoid steels.","The eutectoid point is where austenite transforms into ferrite and cementite, forming pearlite, at 0.8% carbon. According to the slides it occurs at 753 °C in the text, but the graph shows 723 °C. Hypoeutectoid steels have more ferrite, are soft and are used for non-cutting instruments such as extraction forceps. Hypereutectoid steels have more cementite, are hard and are used for cutting instruments such as burs.",["Eutectoid point at 0.8% C (753 or 723 °C)","Austenite gives ferrite + cementite (pearlite)","Hypoeutectoid: more ferrite, soft, forceps","Hypereutectoid: more cementite, hard, burs"]],
+['F',"Compare austenitic, martensitic and ferritic stainless steels.","Stainless steel is an Fe-C alloy with at least 12% chromium and nickel. Austenitic (18/8: 18% Cr, 8% Ni, 0.25% C) is corrosion resistant, hard, ductile and malleable, used for orthodontic wires, non-cutting instruments and prosthesis bases. Martensitic has 12% Cr, little or no Ni and 0.1-1% C, is very hard and is used for cutting tools and probes. Ferritic has up to 0.2% C and little or no Ni, is more economic and less resistant to corrosion and mechanical stress.",["Austenitic 18/8, ductile, wires and non-cutting instruments","Martensitic 12% Cr, 0.1-1% C, cutting tools and probes","Ferritic up to 0.2% C, economic, less resistant","All contain at least 12% chromium"]]
+];
+
+</script>
+<script>
+(function(){
+'use strict';
+const KEY='bio-L12-open-v1';
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let store={ans:{},pts:{}};
+try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&o.ans&&o.pts)store=o}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+const QS=RAW.map((r,i)=>({id:i+1,s:r[0],q:r[1],m:r[2],p:r[3]}));
+const secName=k=>(SECS.find(s=>s.k===k)||{}).n||k;
+const got=q=>(store.pts[q.id]||[]).filter(Boolean).length;
+const seen=q=>Array.isArray(store.pts[q.id]);
+const pct=q=>Math.round(got(q)/q.p.length*100);
+const weakList=()=>QS.filter(q=>seen(q)&&pct(q)<70);
+let scope='all',shuffle=false,S=null,resetAsk=false;
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pool(sc){if(sc==='all')return QS.slice();if(sc==='weak')return weakList();return QS.filter(q=>q.s===sc)}
+
+function home(){
+ S=null;
+ const weak=weakList().length;
+ if(scope==='weak'&&!weak)scope='all';
+ const done=QS.filter(seen).length;
+ const rows=[{k:'all',n:'All sections'}].concat(SECS).map(s=>{
+  const p=pool(s.k),d=p.filter(seen).length;
+  const sum=p.filter(seen).reduce((a,q)=>a+pct(q),0),avg=d?Math.round(sum/d):0;
+  return `<label class="scope"><input type="radio" name="scope" value="${s.k}" ${scope===s.k?'checked':''}><span class="sc-name">${esc(s.n)}</span><span class="sc-meta">${p.length} questions · ${d} answered${d?` · ${avg}% of key points`:''}</span><span class="meter"><i style="width:${Math.round(d/p.length*100)}%"></i></span></label>`;
+ }).join('')+`<label class="scope"><input type="radio" name="scope" value="weak" ${scope==='weak'?'checked':''} ${weak?'':'disabled'}><span class="sc-name">To review</span><span class="sc-meta">${weak?weak+' questions below 70% of key points':'Nothing to review yet'}</span><span class="meter"><i class="low" style="width:${weak?Math.round(weak/QS.length*100):0}%"></i></span></label>`;
+ app.innerHTML=`
+ <p class="eyebrow">Dental Biomaterials · Lesson 12</p>
+ <h1>Metallurgy Open Questions</h1>
+ <p class="lead">${QS.length} open questions on the slides on pure metals, alloys, gold and precious alloys, non-precious alloys, and steel. You write the answer, then compare it with the model answer and tick the key points you covered.</p>
+ <ol class="steps"><li><b>Write</b><span>Answer in your own words, in English.</span></li><li><b>Compare</b><span>Read the model answer.</span></li><li><b>Tick</b><span>Mark each key point you gave.</span></li></ol>
+ <p class="cap" style="font-size:13px;color:var(--muted)">${done} of ${QS.length} questions answered so far. Your drafts and ticks stay on this device.</p>
+ <p class="sec-title">Scope</p>
+ <div class="scopes">${rows}</div>
+ <label class="opt-line" for="shuf"><input type="checkbox" id="shuf" ${shuffle?'checked':''}>Shuffle the order of the questions</label>
+ <div class="start row between">
+  <button type="button" class="btn" data-a="start">Start</button>
+  ${resetAsk?`<span class="row"><span class="tag">Erase answers and ticks?</span><button type="button" class="btn ghost small" data-a="reset-yes">Erase</button><button type="button" class="btn ghost small" data-a="reset-no">Keep</button></span>`:`<button type="button" class="linkish" data-a="reset">Reset progress</button>`}
+ </div>`;
+}
+
+function start(){
+ const p=pool(scope);if(!p.length)return;
+ S={list:(shuffle?shuf(p):p).map(q=>q.id),i:0,shown:{}};
+ question();
+}
+function cur(){return QS[S.list[S.i]-1]}
+
+function question(){
+ const q=cur(),n=S.list.length,shown=!!S.shown[q.id];
+ if(!Array.isArray(store.pts[q.id])&&shown)store.pts[q.id]=q.p.map(()=>false);
+ const ticks=store.pts[q.id]||[];
+ const g=ticks.filter(Boolean).length;
+ app.innerHTML=`
+ <div class="topbar"><span class="tag"><b>${esc(secName(q.s))}</b></span><span class="tag">Question ${S.i+1} of ${n}</span></div>
+ <div class="bar" aria-hidden="true"><i style="width:${Math.round(S.i/n*100)}%"></i></div>
+ <h2 class="qtext" id="qh">${esc(q.q)}</h2>
+ <label for="ans" class="tag">Your answer</label>
+ <textarea id="ans" aria-describedby="qh" placeholder="Write your answer here before looking at the model answer.">${esc(store.ans[q.id]||'')}</textarea>
+ <p class="hint">Saved on this device as you type.</p>
+ ${shown?`
+ <div class="model"><span class="lab">Model answer</span><p>${esc(q.m)}</p></div>
+ <div class="pts" role="group" aria-label="Key points">${q.p.map((t,i)=>`<label class="pt"><input type="checkbox" data-pt="${i}" ${ticks[i]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>
+ <p class="sc-line" id="scl">${g} of ${q.p.length} key points covered</p>`:''}
+ <div class="foot row between">
+  <span class="row">
+   <button type="button" class="btn ghost" data-a="prev" ${S.i?'':'disabled'}>Previous</button>
+   ${shown?`<button type="button" class="btn" data-a="next">${S.i===n-1?'Finish':'Next question'}</button>`:`<button type="button" class="btn" data-a="show">Show model answer</button>`}
+  </span>
+  <button type="button" class="linkish" data-a="quit">Back to start</button>
+ </div>`;
+}
+
+function results(){
+ const L=S.list.map(id=>QS[id-1]).filter(seen);
+ const tot=L.reduce((a,q)=>a+q.p.length,0),gt=L.reduce((a,q)=>a+got(q),0);
+ const p=tot?Math.round(gt/tot*100):0;
+ const secs=SECS.map(s=>{const l=L.filter(q=>q.s===s.k);if(!l.length)return '';const a=l.reduce((x,q)=>x+got(q),0),b=l.reduce((x,q)=>x+q.p.length,0),r=Math.round(a/b*100);
+  return `<div class="brow"><span>${esc(s.n)}</span><span class="num">${a}/${b} · ${r}%</span><span class="meter"><i class="${r<70?'low':''}" style="width:${r}%"></i></span></div>`}).join('');
+ const weak=L.filter(q=>pct(q)<70);
+ app.innerHTML=`
+ <p class="eyebrow">Session finished</p>
+ <div class="big">${p}<small>%</small></div>
+ <p class="lead">${gt} of ${tot} key points covered across ${L.length} answered question${L.length===1?'':'s'}.</p>
+ <p class="sec-title">By section</p>
+ <div class="breakdown">${secs||'<p class="lead">No question was answered in this session.</p>'}</div>
+ <p class="sec-title">${weak.length?'To review ('+weak.length+')':'Nothing below 70%'}</p>
+ <div class="rev">${weak.map(q=>{const t=store.pts[q.id]||[];return `<div class="item"><p class="q">${esc(q.q)}</p><p class="miss"><b>Missed:</b> ${q.p.filter((_,i)=>!t[i]).map(esc).join(' · ')||'none'}</p><p class="ex">${esc(q.m)}</p></div>`}).join('')}</div>
+ <div class="start row">
+  ${weakList().length?`<button type="button" class="btn" data-a="review">Redo the questions to review</button>`:''}
+  <button type="button" class="btn ghost" data-a="quit">Back to start</button>
+ </div>`;
+}
+
+app.addEventListener('input',e=>{
+ if(e.target.id==='ans'&&S){store.ans[cur().id]=e.target.value;save()}
+});
+app.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.name==='scope'){scope=t.value;return}
+ if(t.id==='shuf'){shuffle=t.checked;return}
+ if(t.dataset&&t.dataset.pt!==undefined&&S){
+  const q=cur();if(!Array.isArray(store.pts[q.id]))store.pts[q.id]=q.p.map(()=>false);
+  store.pts[q.id][+t.dataset.pt]=t.checked;save();
+  const g=got(q);const el=$('#scl');if(el)el.textContent=`${g} of ${q.p.length} key points covered`;
+ }
+});
+app.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a;
+ if(a==='start')start();
+ else if(a==='show'){const q=cur();S.shown[q.id]=true;if(!Array.isArray(store.pts[q.id]))store.pts[q.id]=q.p.map(()=>false);save();question();$('#ans').scrollIntoView&&0}
+ else if(a==='next'){if(S.i===S.list.length-1)results();else{S.i++;question();window.scrollTo(0,0)}}
+ else if(a==='prev'){if(S.i>0){S.i--;question();window.scrollTo(0,0)}}
+ else if(a==='quit')home();
+ else if(a==='review'){scope='weak';start();window.scrollTo(0,0)}
+ else if(a==='reset'){resetAsk=true;home()}
+ else if(a==='reset-no'){resetAsk=false;home()}
+ else if(a==='reset-yes'){store={ans:{},pts:{}};save();resetAsk=false;scope='all';home()}
+});
+home();
+})();
+
+</script>

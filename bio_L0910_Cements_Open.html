@@ -1,0 +1,274 @@
+<title>Dental Cements Open Questions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one calm column. Write first, reveal the model answer, tick the key points you covered. Same indigo and eosin palette as the multiple-choice banks. */
+:root{
+  --bg:#FAF6FA; --surface:#FFFFFF; --fg:#241B35; --muted:#6B5F7E; --line:#E4DBEA;
+  --hema:#3A2E8C; --hema-ink:#FFFFFF; --hema-soft:#ECE8F8; --eosin:#C42E79;
+  --ok:#17694A; --ok-bg:#E1F3EA; --bad:#A8231B; --bad-bg:#FBE6E3;
+  --f-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --f-body:'Public Sans',system-ui,-apple-system,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#130F1D; --surface:#1D1830; --fg:#EEE9F7; --muted:#A79BBD; --line:#352C4E;
+    --hema:#A99BFF; --hema-ink:#150F2E; --hema-soft:#2A2350; --eosin:#F26CA9;
+    --ok:#5CD6A0; --ok-bg:#123628; --bad:#FF8A80; --bad-bg:#3A1A1E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#130F1D; --surface:#1D1830; --fg:#EEE9F7; --muted:#A79BBD; --line:#352C4E;
+  --hema:#A99BFF; --hema-ink:#150F2E; --hema-soft:#2A2350; --eosin:#F26CA9;
+  --ok:#5CD6A0; --ok-bg:#123628; --bad:#FF8A80; --bad-bg:#3A1A1E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg); font:16px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:20px 56px;
+}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6.4vw,42px);line-height:1.08;letter-spacing:-.01em;margin:6px 0 10px}
+h2{font-size:clamp(19px,4.4vw,24px);line-height:1.3;font-weight:600}
+h3{font-size:15px;font-weight:600}
+p{margin:0}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--eosin)}
+.lead{color:var(--muted);max-width:60ch}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--eosin);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:22px 0 26px;padding:0;list-style:none}
+.steps li{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--hema);border-radius:8px;padding:8px 10px;min-width:0}
+.steps li:nth-child(2){border-top-color:color-mix(in srgb,var(--hema) 65%,var(--line))}
+.steps li:nth-child(3){border-top-color:var(--eosin)}
+.steps b{display:block;font-family:var(--f-display);font-size:15px}
+.steps span{font-size:13px;color:var(--muted)}
+.sec-title{margin:26px 0 10px;font:500 12px var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.scopes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.scope{display:block;position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;min-width:0}
+.scope input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.scope:has(input:checked){border-color:var(--hema);background:var(--hema-soft)}
+.scope:has(input:focus-visible){outline:3px solid var(--eosin);outline-offset:2px}
+.scope:has(input:disabled){opacity:.5;cursor:not-allowed}
+.sc-name{display:block;font-weight:600;line-height:1.3}
+.sc-meta{display:block;font-size:13px;color:var(--muted);margin:2px 0 7px}
+.meter{display:block;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--hema);border-radius:3px}
+.meter i.low{background:var(--eosin)}
+.opt-line{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px}
+.opt-line input{width:18px;height:18px;accent-color:var(--hema)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--hema);background:var(--hema);color:var(--hema-ink);border-radius:11px;padding:12px 20px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--hema)}
+.btn.small{padding:8px 13px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.between{justify-content:space-between}
+.start{margin-top:24px}
+.linkish{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-size:14px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tag{font:500 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tag b{color:var(--eosin);font-weight:500}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--hema);transition:width .25s}
+.qtext{margin-bottom:16px}
+textarea{display:block;width:100%;min-height:170px;resize:vertical;font:inherit;line-height:1.5;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea:focus-visible{border-color:var(--hema)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.foot{margin-top:18px}
+.model{margin-top:20px;background:var(--hema-soft);border:1.5px solid var(--hema);border-radius:14px;padding:16px 18px;display:grid;gap:8px}
+.model .lab{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--eosin)}
+.pts{margin-top:16px;display:grid;gap:8px}
+.pt{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;line-height:1.45}
+.pt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ok)}
+.pt:has(input:checked){border-color:var(--ok);background:var(--ok-bg)}
+.pt:has(input:focus-visible){outline:3px solid var(--eosin);outline-offset:2px}
+.sc-line{margin-top:12px;font:500 14px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.big{font-family:var(--f-display);font-size:clamp(54px,16vw,88px);line-height:1;font-weight:700;color:var(--hema);font-variant-numeric:tabular-nums}
+.big small{font-size:.4em;color:var(--muted);font-weight:600}
+.breakdown{display:grid;gap:10px;margin-top:6px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.brow .meter{grid-column:1/-1;height:7px}
+.num{font:500 13px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.rev{display:grid;gap:12px;margin-top:12px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+.item .q{font-weight:600}
+.item .ex{font-size:14.5px;color:var(--muted)}
+.item .miss b{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+
+<script>
+const SECS=[
+ {k:'A',n:'Lessons 9-10 · Cement definition, indications and properties'},
+ {k:'B',n:'Lessons 9-10 · Classification of cements'},
+ {k:'C',n:'Lessons 9-10 · Zinc phosphate'},
+ {k:'D',n:'Lessons 9-10 · ZOE and calcium hydroxide'},
+ {k:'E',n:'Lessons 9-10 · Zinc polycarboxylate'},
+ {k:'F',n:'Lessons 9-10 · Glass ionomer: composition and setting'},
+ {k:'G',n:'Lessons 9-10 · Glass ionomer: water balance, types and properties'},
+ {k:'H',n:'Lessons 9-10 · Resin cements'}
+];
+
+/* open */
+const RAW=[
+['A',"Define a dental cement and list its main indications.","A dental cement is a material that flows into the irregularities between two surfaces and sets within a reasonable time, reaching enough hardness to give mechanical retention. Its indications are cementation of crowns, bridges, indirect restorations, pins and posts, liners, temporary or permanent fillings, sealants, surgical cements and endodontic uses.",["Flows between two surfaces","Sets in a reasonable time and becomes hard enough for retention","Cementation of crowns, bridges and indirect restorations","Liners, temporary and permanent fillings, sealants","Surgical and endodontic uses"]],
+['A',"List the properties required of a dental cement and explain why low viscosity and low film thickness matter.","A cement needs biocompatibility, low solubility, low thermal and electrical conductivity to insulate the tooth, a thermal expansion similar to the tooth, adhesion and enough resistance. Low viscosity gives flow and wettability between tooth and prosthesis, and a low film thickness gives a thin layer under the crown so that it seats completely.",["Biocompatible and low solubility","Low thermal and electrical conductivity: insulation","Expansion similar to the tooth","Low viscosity: flow between tooth and prosthesis","Low film thickness: thin layer under a crown"]],
+['B',"Explain the difference between non-adhesive and adhesive cements and give examples of each.","Non-adhesive cements retain the restoration by mechanical friction and do not bond to the tooth: zinc phosphate, ZOE, EBA and calcium hydroxide. Adhesive cements bond by chemical links or micromechanical retention: zinc polycarboxylate and glass ionomer (polyalkenoic acids) and resin cements.",["Non-adhesive: mechanical friction, no bond","Non-adhesive examples: zinc phosphate, ZOE, EBA, calcium hydroxide","Adhesive: chemical links or micromechanical retention","Adhesive examples: polycarboxylate, glass ionomer, resin cements"]],
+['B',"Give the classification of cements by their base.","Non-adhesive cements are based on phosphoric acid (zinc, silica and copper phosphate) or on organo-metallic chelates (ZOE, EBA, calcium hydroxide). Adhesive cements are based on polyalkenoic acids (zinc polycarboxylate and glass ionomer) or on resins, which are chemo, photo or dual polymerizable.",["Phosphoric acid based: zinc, silica, copper phosphate","Organo-metallic chelates: ZOE, EBA, calcium hydroxide","Polyalkenoic acids: polycarboxylate and glass ionomer","Resin based: chemo, photo and dual"]],
+['C',"Describe the composition and the setting characteristics of zinc phosphate cement.","The powder is 90% zinc oxide and 10% other metallic oxides. The liquid is phosphoric acid, 50-60% in aqueous solution, with aluminium or zinc phosphates. It is mixed on a cool, dry glass slab by adding small amounts of powder, and the initial setting time is 4-7 minutes.",["Powder: 90% ZnO and 10% metallic oxides","Liquid: phosphoric acid 50-60% with phosphates","Powder added in small amounts on a cool dry slab","Initial setting 4-7 minutes"]],
+['C',"Explain how the powder/liquid ratio of zinc phosphate changes between lining and cementation.","For lining, a heavy mix is used with a ratio of 3.5:1 so that it can be packed. For cementation the ratio is lower than 3.5:1 to obtain a more fluid mix that flows between the tooth and the restoration.",["Lining: 3.5:1","Heavy mix that can be packed","Cementation: ratio lower than 3.5:1","More fluid mix for cementation"]],
+['C',"Describe the properties, advantages and disadvantages of zinc phosphate cement.","Zinc phosphate reaches 80-140 MPa final compressive resistance but only about 30 MPa in the first 3-6 minutes, so it cannot be loaded for 24 hours. It has a thermal conductivity similar to the tooth, so it is a good insulator, and its solubility decreases over time. Its initial pH is acid (2-4), which is a disadvantage for the pulp.",["Final resistance 80-140 MPa","30 MPa in the first 3-6 minutes, no load for 24 hours","Good insulator, similar conductivity to the tooth","Solubility decreases over time","Initial pH 2-4, risk for the pulp"]],
+['C',"List the indications of zinc phosphate cement.","Zinc phosphate is used for definitive cementation of crowns and bridges, as a cavity liner under amalgam restorations with a heavier mix, and for temporary fillings.",["Definitive cementation of crowns and bridges","Cavity liner under amalgam","Temporary fillings"]],
+['D',"Describe the properties and indications of zinc oxide eugenol (ZOE).","ZOE has a low compressive resistance (20-40 MPa) and is relatively soluble, so it is usually a temporary cement. It has a comfortable working time and sets fast in the cavity. Its indications are temporary cementation, cavity liner under amalgam and temporary fillings.",["Compressive resistance 20-40 MPa","Relatively soluble: temporary","Comfortable working time, fast setting in the cavity","Temporary cementation, liner under amalgam, temporary fillings"]],
+['D',"Why is ZOE not used under composite resins, and what is said about eugenol?","Eugenol inhibits the polymerization of composite resins, so ZOE must not be used as a liner under them. Eugenol is also cytotoxic, and presentations without eugenol exist.",["Eugenol inhibits polymerization of composites","Eugenol is cytotoxic","Presentations without eugenol exist"]],
+['D',"Describe calcium hydroxide as a dental cement: properties and the difference between the pure and the two-paste forms.","Calcium hydroxide has a low strength (20 MPa), is highly soluble and resorbable, so it is temporary. Its alkaline environment is antibacterial and its calcium content protects the pulp. The pure form (powder mixed with distilled water) is indicated for direct pulp capping and root canal medication. The two-paste form is indicated for indirect pulp capping and temporary cementation.",["Low strength (20 MPa), soluble and resorbable","Alkaline environment: antibacterial","Calcium gives pulp protection","Pure form: direct pulp capping, canal medication","Two-paste form: indirect capping, temporary cementation"]],
+['E',"Describe the composition, properties and indications of zinc polycarboxylate cement.","The powder is zinc oxide (main reagent) and magnesium oxide. The liquid is polyacrylic acid in a 40% aqueous solution, without phosphates. It has a high resistance (80 MPa), weak acidity, and adheres chemically to calcium in enamel and dentine and to stainless steel. Disadvantages are bad aesthetics and relative solubility. It is indicated for crown cementation and rarely as a liner.",["Powder: zinc oxide and magnesium oxide","Liquid: polyacrylic acid 40% in water","Resistance 80 MPa, weak acidity","Adheres to enamel, dentine and stainless steel","Disadvantages: bad aesthetics, relative solubility"]],
+['F',"Describe the composition and the setting reaction of a conventional glass ionomer cement.","The powder is a calcium aluminium silicate glass with fluoride, with radiopaque elements such as Sr, Ba, Ag, ZnO and ZrO. The liquid is a 40-50% aqueous solution of polyalkenoic acid (acrylic, maleic or itaconic) with tartaric acid as accelerator. The setting is an acid-base reaction: the acid attacks the glass, releasing Ca, Al, Na and F ions that form a hydrogel matrix around the unreacted glass core.",["Powder: calcium aluminium silicate glass with fluoride","Liquid: polyalkenoic acid 40-50% with tartaric acid accelerator","Acid-base reaction","Ca, Al, Na and F ions released into a hydrogel matrix","Unreacted glass remains as filler"]],
+['F',"Describe the two phases of the setting of glass ionomer.","In the first phase, calcium reacts and the matrix forms; the material is sensitive to water at this stage. In the second phase aluminium reacts and the cement becomes insoluble and releases fluoride.",["Phase 1: reaction with calcium, matrix formation","Sensitive to water in phase 1","Phase 2: aluminium, insoluble","Fluoride released"]],
+['F',"Which factors change the setting speed and the aesthetics of a glass ionomer?","A water content below 50% in the liquid gives more hardness and faster setting, while above 50% gives less hardness and slower setting. Smaller glass particles speed up the setting reaction and give a thinner layer. More fluoride makes the setting faster but gives more opaque crystals, while less calcium gives a quicker resistance to water but worse aesthetics.",["Water below 50%: harder and faster","Water above 50%: softer and slower","Smaller particles: faster setting, thinner layer","More fluoride: faster but more opaque","Less calcium: quicker water resistance, worse aesthetics"]],
+['G',"Explain the importance of water balance in a conventional glass ionomer.","Desiccation or contamination with water compromises the integrity of the cement. In the early setting phase it is sensitive to water gain and loss, so it must be protected, for example with a low-viscosity unfilled photopolymerizable resin. Water entrance and exit times differ for restoration (slow-setting) and luting (fast-setting) types.",["Desiccation or contamination compromises integrity","Sensitive in the early setting phase","Protect with unfilled photopolymerizable resin","Times differ for restorative and luting types"]],
+['G',"Classify glass ionomer cements by composition.","Glass ionomers are classified as classic or conventional glass ionomers, metal-reinforced ones (with silver amalgam alloy or sintered glass and silver), resin-reinforced ones (resin-modified, also called ionosites), and compomers.",["Classic (conventional)","Metal-reinforced","Resin-reinforced (resin-modified, ionosites)","Compomers"]],
+['G',"Compare conventional and resin-modified glass ionomers.","Resin-modified glass ionomers set by an acid-base reaction plus polymerization of a photocurable resin, and have better adhesive, elastic and optical properties. Conventional glass ionomers set only by acid-base, are slow setting, fragile and very sensitive to water, and have the highest solubility of all cements when they have no resin.",["RM: acid-base plus photopolymerization of resin","RM: better adhesion, elasticity and optics","Conventional: acid-base only, slow setting","Conventional: sensitive to water, fragile","Conventional: highest solubility without resin"]],
+['G',"List the advantages and disadvantages of conventional glass ionomer cement.","The advantages are the capacity to adhere to the calcium of the tooth, a thermal expansion similar to the tooth, minimum shrinkage, biocompatibility, and fluoride release, which gives an anticariogenic effect. The disadvantages are slow setting, fragility, critical manipulation and great sensitivity to water loss.",["Adheres to tooth calcium","Expansion similar to the tooth, minimum shrinkage","Biocompatible","Fluoride release, anticariogenic","Slow setting, fragile, critical manipulation, water sensitive"]],
+['G',"What is a compomer?","A compomer is a compound material whose matrix contains acid radicals and methyl methacrylate (MMA), with a glass filler like the ionomers. It is listed separately from the resin-modified glass ionomers.",["Matrix with acid radicals and MMA","Glass filler like ionomers","Listed separately from resin-reinforced ionomers"]],
+['H',"Describe the composition and properties of resin cements.","Resin cements are flowable resins applied to a tooth or restoration treated by etching. The resin matrix is made of monomers such as HEMA, with an inorganic filler treated with silane. The film thickness is about 25 µm, and the cement may irritate the pulp depending on the amount of remaining dentine.",["Flowable resin used with etching","Matrix of monomers such as HEMA","Silane-treated inorganic filler","Film thickness about 25 µm","Possible pulp irritation depending on remaining dentine"]],
+['H',"Describe self-curing resin cements: activation, handling and indications.","Self-curing cements are presented as powder/liquid or paste/paste, with benzoyl peroxide as the common activator of the two components. They are mixed for 20 or 30 seconds on a paper pad before seating. Excess must be removed immediately and never in the rubber state, to avoid gaps and secondary caries. They are indicated for metal-based restorations such as metal-ceramic crowns and bridges, inlays, bonded amalgams and endodontic posts.",["Powder/liquid or paste/paste, benzoyl peroxide","Mixed 20-30 seconds on a paper pad","Excess removed immediately, not in the rubber state","Indicated for metal-based restorations"]],
+['H',"Compare self-curing, light-curing and dual-curing resin cements.","Self-curing cements set by chemical activation and are used for metal restorations. Light-curing cements are single-component, polymerized for 40 seconds, and used for metal-free restorations such as inlays, veneers and ceramic crowns at about 1.5 mm thickness. Dual-curing cements combine a slow chemical set with fast light curing, are also cured for 40 seconds, and are indicated where light has limited access, such as ceramic crowns, non-metallic bridges and endodontic posts.",["Self: chemical, metal-based restorations","Light: single component, 40 seconds, metal-free restorations","Dual: chemical plus light, 40 seconds","Dual: used where light access is limited"]]
+];
+
+</script>
+<script>
+(function(){
+'use strict';
+const KEY='bio-L0910-open-v1';
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let store={ans:{},pts:{}};
+try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&o.ans&&o.pts)store=o}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+const QS=RAW.map((r,i)=>({id:i+1,s:r[0],q:r[1],m:r[2],p:r[3]}));
+const secName=k=>(SECS.find(s=>s.k===k)||{}).n||k;
+const got=q=>(store.pts[q.id]||[]).filter(Boolean).length;
+const seen=q=>Array.isArray(store.pts[q.id]);
+const pct=q=>Math.round(got(q)/q.p.length*100);
+const weakList=()=>QS.filter(q=>seen(q)&&pct(q)<70);
+let scope='all',shuffle=false,S=null,resetAsk=false;
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pool(sc){if(sc==='all')return QS.slice();if(sc==='weak')return weakList();return QS.filter(q=>q.s===sc)}
+
+function home(){
+ S=null;
+ const weak=weakList().length;
+ if(scope==='weak'&&!weak)scope='all';
+ const done=QS.filter(seen).length;
+ const rows=[{k:'all',n:'All sections'}].concat(SECS).map(s=>{
+  const p=pool(s.k),d=p.filter(seen).length;
+  const sum=p.filter(seen).reduce((a,q)=>a+pct(q),0),avg=d?Math.round(sum/d):0;
+  return `<label class="scope"><input type="radio" name="scope" value="${s.k}" ${scope===s.k?'checked':''}><span class="sc-name">${esc(s.n)}</span><span class="sc-meta">${p.length} questions · ${d} answered${d?` · ${avg}% of key points`:''}</span><span class="meter"><i style="width:${Math.round(d/p.length*100)}%"></i></span></label>`;
+ }).join('')+`<label class="scope"><input type="radio" name="scope" value="weak" ${scope==='weak'?'checked':''} ${weak?'':'disabled'}><span class="sc-name">To review</span><span class="sc-meta">${weak?weak+' questions below 70% of key points':'Nothing to review yet'}</span><span class="meter"><i class="low" style="width:${weak?Math.round(weak/QS.length*100):0}%"></i></span></label>`;
+ app.innerHTML=`
+ <p class="eyebrow">Dental Biomaterials · Lessons 9 and 10</p>
+ <h1>Dental Cements Open Questions</h1>
+ <p class="lead">${QS.length} open questions on the slides on non-adhesive cements (zinc phosphate, ZOE, calcium hydroxide) and adhesive cements (polycarboxylate, glass ionomer, resin cements). You write the answer, then compare it with the model answer and tick the key points you covered.</p>
+ <ol class="steps"><li><b>Write</b><span>Answer in your own words, in English.</span></li><li><b>Compare</b><span>Read the model answer.</span></li><li><b>Tick</b><span>Mark each key point you gave.</span></li></ol>
+ <p class="cap" style="font-size:13px;color:var(--muted)">${done} of ${QS.length} questions answered so far. Your drafts and ticks stay on this device.</p>
+ <p class="sec-title">Scope</p>
+ <div class="scopes">${rows}</div>
+ <label class="opt-line" for="shuf"><input type="checkbox" id="shuf" ${shuffle?'checked':''}>Shuffle the order of the questions</label>
+ <div class="start row between">
+  <button type="button" class="btn" data-a="start">Start</button>
+  ${resetAsk?`<span class="row"><span class="tag">Erase answers and ticks?</span><button type="button" class="btn ghost small" data-a="reset-yes">Erase</button><button type="button" class="btn ghost small" data-a="reset-no">Keep</button></span>`:`<button type="button" class="linkish" data-a="reset">Reset progress</button>`}
+ </div>`;
+}
+
+function start(){
+ const p=pool(scope);if(!p.length)return;
+ S={list:(shuffle?shuf(p):p).map(q=>q.id),i:0,shown:{}};
+ question();
+}
+function cur(){return QS[S.list[S.i]-1]}
+
+function question(){
+ const q=cur(),n=S.list.length,shown=!!S.shown[q.id];
+ if(!Array.isArray(store.pts[q.id])&&shown)store.pts[q.id]=q.p.map(()=>false);
+ const ticks=store.pts[q.id]||[];
+ const g=ticks.filter(Boolean).length;
+ app.innerHTML=`
+ <div class="topbar"><span class="tag"><b>${esc(secName(q.s))}</b></span><span class="tag">Question ${S.i+1} of ${n}</span></div>
+ <div class="bar" aria-hidden="true"><i style="width:${Math.round(S.i/n*100)}%"></i></div>
+ <h2 class="qtext" id="qh">${esc(q.q)}</h2>
+ <label for="ans" class="tag">Your answer</label>
+ <textarea id="ans" aria-describedby="qh" placeholder="Write your answer here before looking at the model answer.">${esc(store.ans[q.id]||'')}</textarea>
+ <p class="hint">Saved on this device as you type.</p>
+ ${shown?`
+ <div class="model"><span class="lab">Model answer</span><p>${esc(q.m)}</p></div>
+ <div class="pts" role="group" aria-label="Key points">${q.p.map((t,i)=>`<label class="pt"><input type="checkbox" data-pt="${i}" ${ticks[i]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>
+ <p class="sc-line" id="scl">${g} of ${q.p.length} key points covered</p>`:''}
+ <div class="foot row between">
+  <span class="row">
+   <button type="button" class="btn ghost" data-a="prev" ${S.i?'':'disabled'}>Previous</button>
+   ${shown?`<button type="button" class="btn" data-a="next">${S.i===n-1?'Finish':'Next question'}</button>`:`<button type="button" class="btn" data-a="show">Show model answer</button>`}
+  </span>
+  <button type="button" class="linkish" data-a="quit">Back to start</button>
+ </div>`;
+}
+
+function results(){
+ const L=S.list.map(id=>QS[id-1]).filter(seen);
+ const tot=L.reduce((a,q)=>a+q.p.length,0),gt=L.reduce((a,q)=>a+got(q),0);
+ const p=tot?Math.round(gt/tot*100):0;
+ const secs=SECS.map(s=>{const l=L.filter(q=>q.s===s.k);if(!l.length)return '';const a=l.reduce((x,q)=>x+got(q),0),b=l.reduce((x,q)=>x+q.p.length,0),r=Math.round(a/b*100);
+  return `<div class="brow"><span>${esc(s.n)}</span><span class="num">${a}/${b} · ${r}%</span><span class="meter"><i class="${r<70?'low':''}" style="width:${r}%"></i></span></div>`}).join('');
+ const weak=L.filter(q=>pct(q)<70);
+ app.innerHTML=`
+ <p class="eyebrow">Session finished</p>
+ <div class="big">${p}<small>%</small></div>
+ <p class="lead">${gt} of ${tot} key points covered across ${L.length} answered question${L.length===1?'':'s'}.</p>
+ <p class="sec-title">By section</p>
+ <div class="breakdown">${secs||'<p class="lead">No question was answered in this session.</p>'}</div>
+ <p class="sec-title">${weak.length?'To review ('+weak.length+')':'Nothing below 70%'}</p>
+ <div class="rev">${weak.map(q=>{const t=store.pts[q.id]||[];return `<div class="item"><p class="q">${esc(q.q)}</p><p class="miss"><b>Missed:</b> ${q.p.filter((_,i)=>!t[i]).map(esc).join(' · ')||'none'}</p><p class="ex">${esc(q.m)}</p></div>`}).join('')}</div>
+ <div class="start row">
+  ${weakList().length?`<button type="button" class="btn" data-a="review">Redo the questions to review</button>`:''}
+  <button type="button" class="btn ghost" data-a="quit">Back to start</button>
+ </div>`;
+}
+
+app.addEventListener('input',e=>{
+ if(e.target.id==='ans'&&S){store.ans[cur().id]=e.target.value;save()}
+});
+app.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.name==='scope'){scope=t.value;return}
+ if(t.id==='shuf'){shuffle=t.checked;return}
+ if(t.dataset&&t.dataset.pt!==undefined&&S){
+  const q=cur();if(!Array.isArray(store.pts[q.id]))store.pts[q.id]=q.p.map(()=>false);
+  store.pts[q.id][+t.dataset.pt]=t.checked;save();
+  const g=got(q);const el=$('#scl');if(el)el.textContent=`${g} of ${q.p.length} key points covered`;
+ }
+});
+app.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a;
+ if(a==='start')start();
+ else if(a==='show'){const q=cur();S.shown[q.id]=true;if(!Array.isArray(store.pts[q.id]))store.pts[q.id]=q.p.map(()=>false);save();question();$('#ans').scrollIntoView&&0}
+ else if(a==='next'){if(S.i===S.list.length-1)results();else{S.i++;question();window.scrollTo(0,0)}}
+ else if(a==='prev'){if(S.i>0){S.i--;question();window.scrollTo(0,0)}}
+ else if(a==='quit')home();
+ else if(a==='review'){scope='weak';start();window.scrollTo(0,0)}
+ else if(a==='reset'){resetAsk=true;home()}
+ else if(a==='reset-no'){resetAsk=false;home()}
+ else if(a==='reset-yes'){store={ans:{},pts:{}};save();resetAsk=false;scope='all';home()}
+});
+home();
+})();
+
+</script>
