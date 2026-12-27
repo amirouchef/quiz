@@ -1,0 +1,272 @@
+<title>Trigeminal Nerve Open Questions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one calm column. Write first, reveal the model answer, tick the key points you covered. Same indigo and eosin palette as the multiple-choice banks. */
+:root{
+  --bg:#FAF6FA; --surface:#FFFFFF; --fg:#241B35; --muted:#6B5F7E; --line:#E4DBEA;
+  --hema:#3A2E8C; --hema-ink:#FFFFFF; --hema-soft:#ECE8F8; --eosin:#C42E79;
+  --ok:#17694A; --ok-bg:#E1F3EA; --bad:#A8231B; --bad-bg:#FBE6E3;
+  --f-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --f-body:'Public Sans',system-ui,-apple-system,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#130F1D; --surface:#1D1830; --fg:#EEE9F7; --muted:#A79BBD; --line:#352C4E;
+    --hema:#A99BFF; --hema-ink:#150F2E; --hema-soft:#2A2350; --eosin:#F26CA9;
+    --ok:#5CD6A0; --ok-bg:#123628; --bad:#FF8A80; --bad-bg:#3A1A1E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#130F1D; --surface:#1D1830; --fg:#EEE9F7; --muted:#A79BBD; --line:#352C4E;
+  --hema:#A99BFF; --hema-ink:#150F2E; --hema-soft:#2A2350; --eosin:#F26CA9;
+  --ok:#5CD6A0; --ok-bg:#123628; --bad:#FF8A80; --bad-bg:#3A1A1E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg); font:16px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:20px 56px;
+}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6.4vw,42px);line-height:1.08;letter-spacing:-.01em;margin:6px 0 10px}
+h2{font-size:clamp(19px,4.4vw,24px);line-height:1.3;font-weight:600}
+h3{font-size:15px;font-weight:600}
+p{margin:0}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--eosin)}
+.lead{color:var(--muted);max-width:60ch}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--eosin);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:22px 0 26px;padding:0;list-style:none}
+.steps li{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--hema);border-radius:8px;padding:8px 10px;min-width:0}
+.steps li:nth-child(2){border-top-color:color-mix(in srgb,var(--hema) 65%,var(--line))}
+.steps li:nth-child(3){border-top-color:var(--eosin)}
+.steps b{display:block;font-family:var(--f-display);font-size:15px}
+.steps span{font-size:13px;color:var(--muted)}
+.sec-title{margin:26px 0 10px;font:500 12px var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.scopes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.scope{display:block;position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;min-width:0}
+.scope input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.scope:has(input:checked){border-color:var(--hema);background:var(--hema-soft)}
+.scope:has(input:focus-visible){outline:3px solid var(--eosin);outline-offset:2px}
+.scope:has(input:disabled){opacity:.5;cursor:not-allowed}
+.sc-name{display:block;font-weight:600;line-height:1.3}
+.sc-meta{display:block;font-size:13px;color:var(--muted);margin:2px 0 7px}
+.meter{display:block;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--hema);border-radius:3px}
+.meter i.low{background:var(--eosin)}
+.opt-line{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px}
+.opt-line input{width:18px;height:18px;accent-color:var(--hema)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--hema);background:var(--hema);color:var(--hema-ink);border-radius:11px;padding:12px 20px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--hema)}
+.btn.small{padding:8px 13px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.between{justify-content:space-between}
+.start{margin-top:24px}
+.linkish{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-size:14px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tag{font:500 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tag b{color:var(--eosin);font-weight:500}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--hema);transition:width .25s}
+.qtext{margin-bottom:16px}
+textarea{display:block;width:100%;min-height:170px;resize:vertical;font:inherit;line-height:1.5;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea:focus-visible{border-color:var(--hema)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.foot{margin-top:18px}
+.model{margin-top:20px;background:var(--hema-soft);border:1.5px solid var(--hema);border-radius:14px;padding:16px 18px;display:grid;gap:8px}
+.model .lab{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--eosin)}
+.pts{margin-top:16px;display:grid;gap:8px}
+.pt{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;line-height:1.45}
+.pt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ok)}
+.pt:has(input:checked){border-color:var(--ok);background:var(--ok-bg)}
+.pt:has(input:focus-visible){outline:3px solid var(--eosin);outline-offset:2px}
+.sc-line{margin-top:12px;font:500 14px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.big{font-family:var(--f-display);font-size:clamp(54px,16vw,88px);line-height:1;font-weight:700;color:var(--hema);font-variant-numeric:tabular-nums}
+.big small{font-size:.4em;color:var(--muted);font-weight:600}
+.breakdown{display:grid;gap:10px;margin-top:6px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.brow .meter{grid-column:1/-1;height:7px}
+.num{font:500 13px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.rev{display:grid;gap:12px;margin-top:12px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+.item .q{font-weight:600}
+.item .ex{font-size:14.5px;color:var(--muted)}
+.item .miss b{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+
+<script>
+const SECS=[
+ {k:'A',n:'Trigeminal nerve · Overview, nuclei, roots and ganglion'},
+ {k:'B',n:'Ophthalmic nerve (V1)'},
+ {k:'C',n:'Maxillary nerve (V2) · Course and collateral branches'},
+ {k:'D',n:'Maxillary nerve (V2) · Infraorbital nerve and anatomical variations'},
+ {k:'E',n:'Mandibular nerve (V3) · Main trunk and anterior trunk'},
+ {k:'F',n:'Mandibular nerve (V3) · Posterior trunk'}
+];
+
+/* open */
+const RAW=[
+['A',"Describe the real origin of the trigeminal nerve: which nuclei form it and what does each one carry?","The trigeminal nerve is formed from four brain stem nuclei. Three are sensitive: the mesencephalic nucleus (proprioception of the masticatory muscles and teeth), the main nucleus (touch) and the nucleus of the spinal tract (pain and temperature). The motor nucleus gives the motor root, which joins V3.",["Four nuclei in the brain stem","Mesencephalic nucleus: proprioception of masticatory muscles and teeth","Main nucleus: touch","Spinal tract nucleus: pain and temperature","Motor nucleus: motor root joining V3"]],
+['A',"Describe the path of the trigeminal nerve from its apparent origin to the origin of its three divisions.","It emerges from the anterolateral surface of the pons with two roots, a large sensory and a small motor one. It runs forward, leaves the posterior cranial fossa and passes over the petrosal portion of the temporal bone to the middle cranial fossa. There the sensory root forms the trigeminal ganglion, in Meckel's cave, which contains the cell bodies of the sensory neurons. From its anterior border arise V1, V2 and V3.",["Anterolateral surface of the pons","Two roots: large sensory and small motor","Passes over the petrosal portion of the temporal bone","Trigeminal ganglion in Meckel's cave with sensory cell bodies","V1, V2 and V3 arise from the anterior border"]],
+['A',"Name the three divisions of the trigeminal nerve with the foramen or fissure each one uses to leave the skull, and say which are purely sensitive.","V1 (ophthalmic) leaves through the superior orbital fissure, V2 (maxillary) through the foramen rotundum and V3 (mandibular) through the foramen ovale. V1 and V2 are purely sensitive; V3 is mixed because the motor root joins it.",["V1: superior orbital fissure","V2: foramen rotundum","V3: foramen ovale","V1 and V2 sensitive","V3 sensory and motor"]],
+['B',"Describe the ophthalmic nerve: its path to the orbit, its terminal branches and the territory it supplies.","V1 runs along the lateral wall of the cavernous sinus and, before crossing the superior orbital fissure, divides into three branches: the nasociliary, frontal and lacrimal nerves. It collects sensation from the skin of the frontal region, upper eyelid and nose, the upper part of the nasal cavity, the frontal, sphenoid and ethmoid sinuses and the eyeball.",["Lateral wall of the cavernous sinus","Divides before the superior orbital fissure into three","Nasociliary, frontal and lacrimal nerves","Frontal skin, upper eyelid, nose, eyeball","Upper nasal cavity and frontal, sphenoid and ethmoid sinuses"]],
+['B',"List the collateral and terminal branches of the nasociliary nerve and what the anterior ethmoid nerve supplies.","Collaterals: the communicating branch to the ciliary ganglion, the long ciliary nerves (eyeball) and the posterior ethmoid nerve (sphenoid sinus and posterior ethmoid cells). Terminals: the anterior ethmoid nerve, which exits through the anterior ethmoid foramen and supplies the anterior cranial fossa, the nasal cavity and the skin of the lower half of the nose through its internal and external nasal branches, and the infratrochlear nerve (medial eyelids, lacrimal sac and duct, skin of the upper half of the nose).",["Collaterals: ciliary ganglion branch, long ciliary, posterior ethmoid","Terminals: anterior ethmoid and infratrochlear","Anterior ethmoid: anterior cranial fossa, nasal cavity, lower nose skin","Internal nasal (lateral wall and septum) and external nasal (skin)","Infratrochlear: medial eyelids, lacrimal sac and duct, upper nose"]],
+['B',"Describe the frontal nerve: path, terminal branches and territories.","The frontal nerve enters the orbit through the superior orbital fissure and runs forward between the lacrimal nerve (lateral) and the trochlear nerve (medial). In the roof of the orbit it divides into the supratrochlear nerve, which leaves at the frontal notch and supplies the conjunctiva, upper eyelid skin and lower medial forehead, and the supraorbital nerve, which exits through the supraorbital foramen and supplies the upper eyelid, the conjunctiva and the forehead up to the middle of the scalp.",["Enters by the superior orbital fissure, between lacrimal and trochlear nerves","Divides in the orbital roof","Supratrochlear: frontal notch, lower medial forehead, upper eyelid","Supraorbital: supraorbital foramen, forehead to the middle of the scalp"]],
+['B',"What does the lacrimal nerve supply and how does it run in the orbit?","It runs forward along the lateral wall of the orbit at the upper edge of the lateral rectus muscle and reaches the lacrimal gland in the anterolateral orbit. It innervates the lacrimal gland, the conjunctiva and the lateral portion of the upper eyelid, and it communicates with the zygomaticotemporal nerve.",["Lateral wall, upper edge of the lateral rectus","Lacrimal gland","Conjunctiva and lateral upper eyelid","Communicating branch with the zygomaticotemporal nerve"]],
+['C',"Describe the course of the maxillary nerve from the trigeminal ganglion to the canine fossa.","V2 leaves the skull through the foramen rotundum, crosses the pterygopalatine fossa and reaches the floor of the orbit. It runs through the infraorbital groove and canal and reaches the canine fossa through the infraorbital foramen.",["Foramen rotundum","Pterygopalatine fossa","Floor of the orbit","Infraorbital groove and canal","Infraorbital foramen to the canine fossa"]],
+['C',"What territory does the maxillary nerve supply?","V2 collects general sensitivity from the skin of the cheekbone, lower eyelid, wing of the nose and upper lip, the mucosa of the lower part of the nasal cavity and the maxillary sinus, the tooth roots and gums of the upper arch, and the mucosa of the hard and soft palate.",["Skin: cheekbone, lower eyelid, wing of the nose, upper lip","Lower nasal cavity and maxillary sinus","Upper teeth and gums","Hard and soft palate"]],
+['C',"List the collateral branches of the maxillary nerve.","Ganglionic branches (to the pterygopalatine ganglion), the orbital branch, the pharyngeal nerve, the greater palatine nerve (with the posterior inferior nasal nerve), the lesser palatine nerve, the nasal branches including the nasopalatine nerve, the zygomatic nerve (zygomaticotemporal and zygomaticofacial) and the posterior superior alveolar nerve.",["Ganglionic and orbital branches","Pharyngeal nerve","Greater palatine (with posterior inferior nasal) and lesser palatine","Nasal branches / nasopalatine","Zygomatic nerve and posterior superior alveolar nerve"]],
+['C',"Compare the greater palatine, lesser palatine and nasopalatine nerves: path and territory.","The greater palatine nerve runs in the greater palatine canal, exits through the greater palatine foramen and innervates the mucosa and glands of the bony palate and the adjacent gingiva; it gives off the posterior inferior nasal nerve to the lateral nasal wall. The lesser palatine nerve enters the palate through the lesser palatine foramen and supplies the soft palate mucosa. The nasopalatine nerve enters the nasal cavity through the sphenopalatine foramen, descends along the septum in the nasopalatine groove of the vomer and exits through the incisive fossa, innervating gingiva, mucosa and glands next to the incisors.",["Greater palatine: greater palatine foramen, bony palate and adjacent gingiva","Gives the posterior inferior nasal nerve","Lesser palatine: soft palate","Nasopalatine: sphenopalatine foramen, septum, incisive fossa","Nasopalatine: gingiva and mucosa next to the incisors"]],
+['C',"Describe the zygomatic nerve and its two branches.","The zygomatic nerve arises in the pterygopalatine fossa and enters the orbit through the inferior orbital fissure, running along the lateral wall. It divides into the zygomaticotemporal nerve, which crosses the zygomatic bone and supplies the skin of the temple and temporal region (communicating with VII and V1), and the zygomaticofacial nerve, which exits through the zygomaticofacial foramen and supplies the skin of the cheekbone and cheek.",["Arises in the pterygopalatine fossa, enters by the inferior orbital fissure","Zygomaticotemporal: temple skin, communicates with VII and V1","Zygomaticofacial: foramen, skin of cheekbone and cheek"]],
+['C',"Describe the posterior superior alveolar nerve: origin, path and territory.","It originates in the pterygopalatine fossa, leaves it through the pterygomaxillary fissure into the infratemporal fossa and penetrates the infratemporal surface of the maxilla through small alveolar foramina. It descends to join the upper dental plexus and innervates the upper posterior teeth (molars and premolars according to the notes) and the associated vestibular gingiva.",["Origin in the pterygopalatine fossa","Pterygomaxillary fissure to the infratemporal fossa","Alveolar foramina of the maxilla, upper dental plexus","Posterior teeth and vestibular gingiva"]],
+['D',"Describe the infraorbital nerve: path and collateral and terminal branches.","It is the terminal and anterior part of V2. It leaves the pterygopalatine fossa through the inferior orbital fissure, runs in the infraorbital groove and canal, and exits through the infraorbital foramen to the canine fossa. In the canal it gives the middle and anterior superior alveolar nerves. Its terminal branches are the nasal, palpebral and superior labial branches.",["Inferior orbital fissure, groove, canal, infraorbital foramen","Middle superior alveolar nerve","Anterior superior alveolar nerve","Terminal: nasal, palpebral, superior labial branches"]],
+['D',"Compare the middle and anterior superior alveolar nerves.","The middle superior alveolar nerve arises in the infraorbital groove or canal and descends along the lateral wall of the maxillary sinus to the dental plexus; it innervates the anterior part of the maxillary sinus and the premolar roots. The anterior superior alveolar nerve arises in the infraorbital canal before the foramen, descends in the anterior superior alveolar canal and innervates the roots of incisors and canines; it gives a small nasal branch to the floor and walls of the nasal cavity.",["MSA: lateral wall of the maxillary sinus, premolar roots","ASA: arises before the infraorbital foramen","ASA: roots of incisors and canines","ASA: small nasal branch"]],
+['D',"Why are the accessory canals of the anterior maxilla clinically relevant?","They are visible bony canals that convey neurovascular structures to the anterior maxilla, with variants in about 30% of cases (1–2 mm) communicating with the sinus canal; about half end in the anterior palate. They allow anastomosis between the anterior superior alveolar and nasopalatine nerves, so they can alter the effectiveness of anesthesia (nasopalatine anesthesia may be needed for the upper incisors) and must be recognized radiographically in surgery and implant treatment.",["Bony canals with neurovascular structures","Variants in about 30%","Anastomosis between ASA and nasopalatine nerves","Affect anesthetic effectiveness","Recognize radiographically before surgery and implants"]],
+['E',"Describe the mandibular nerve: course, sensory territory and motor territory.","V3 forms a common trunk crossing the foramen ovale (the motor root joins the sensory root there), descends to the infratemporal fossa and divides into two trunks. It receives sensation from the temporal skin, cheek, lower lip and chin, the buccal mucosa, the anterior part of the tongue and the lower teeth and gums, and it motorly supplies most of the muscles that move the jaw, the tensor tympani and the tensor veli palatini.",["Common trunk through the foramen ovale","Motor root joins the sensory root","Sensory: temporal skin, cheek, lower lip, chin, lower teeth and gums, anterior tongue","Motor: masticatory muscles, tensor tympani, tensor veli palatini"]],
+['E',"List the branches of the main trunk of V3 and their functions.","The meningeal branch re-enters the skull through the foramen spinosum with the middle meningeal artery and supplies the dura mater of the middle cranial fossa and the mastoid air cells. The nerve to the medial pterygoid muscle supplies that muscle and emits small branches to the tensor veli palatini and the tensor tympani.",["Meningeal branch via foramen spinosum","Dura of the middle cranial fossa and mastoid air cells","Nerve to medial pterygoid","Branches to tensor veli palatini and tensor tympani"]],
+['E',"Name the branches of the anterior trunk of V3 and say what each supplies.","The buccal nerve (mainly sensitive: posterior oral mucosa and vestibular gingiva, labial mucosa; it can motorly supply the lateral pterygoid and part of the temporalis), the masseteric nerve (masseter, through the mandibular notch), the nerve to the lateral pterygoid and the deep temporal nerves (anterior, middle, posterior) to the temporalis.",["Buccal: sensitive to cheek mucosa and vestibular gingiva","Masseteric: masseter via mandibular notch","Nerve to lateral pterygoid","Deep temporal nerves: temporalis"]],
+['F',"Describe the auriculotemporal nerve: origin, path and functions.","It originates from two roots that surround the middle meningeal artery, runs between the tensor veli palatini and the lateral pterygoid, turns laterally around the neck of the mandible and ascends deep to the parotid gland between the temporomandibular joint and the ear. It gives sensation to the skin of the temple, ear, external auditory meatus, tympanic membrane and TMJ, and carries postganglionic fibers (from the glossopharyngeal nerve) to the parotid gland.",["Two roots around the middle meningeal artery","Behind the neck of the mandible, deep to the parotid","Skin of temple and ear, meatus, tympanic membrane, TMJ","Carries secretory fibers to the parotid gland"]],
+['F',"Describe the lingual nerve: path, sensory territory and parasympathetic role.","It descends between the tensor veli palatini and the lateral pterygoid, is joined by the chorda tympani, crosses the medial pterygoid, lies in a groove on the medial surface of the mandible below the last molar, passes below the submandibular duct and reaches the tongue on the lateral surface of the hyoglossus. It receives sensation from the anterior part of the tongue mucosa, the floor of the mouth and the medial aspect of the mandible, and the chorda tympani fibers control the secretion of the submandibular and sublingual glands.",["Joined by the chorda tympani","Groove on the medial mandible below the last molar","Anterior tongue mucosa, floor of the mouth","Parasympathetic fibers to submandibular and sublingual glands"]],
+['F',"Describe the inferior alveolar nerve: path, branches and territory.","It originates with the lingual nerve, descends on the lateral surface of the medial pterygoid, passes between the sphenomandibular ligament and the ramus and enters the mandibular foramen. Before entering it gives the mylohyoid nerve (mylohyoid and anterior belly of the digastric, with some sensitivity for the lower teeth and submental region). It innervates all the lower teeth, the buccal gingiva of the anterior mandible, and the mucosa and skin of the lower lip and chin through its terminal mental and incisive branches.",["Between sphenomandibular ligament and ramus, mandibular foramen","Mylohyoid nerve before the foramen","All the lower teeth","Lower lip and chin","Terminals: mental and incisive nerves"]],
+['F',"Compare the mental and incisive nerves, and explain the mental loop and the incisive canal in implant surgery.","The mental nerve exits through the mental foramen and supplies the skin and mucosa of the lower lip and chin, anastomosing with the buccal and marginal mandibular nerves. The incisive nerve continues in the inferior alveolar canal and supplies the first premolar, canine, incisors and associated buccal gingiva, with possible cross innervation of the lower incisors from the contralateral side. The mental loop (average 3–7 mm) is an important landmark in implant and oral surgery and must not be confused with the incisive canal, an extension of the inferior alveolar canal anterior to the mental foramen with poor corticalization that ends at the lateral incisor level.",["Mental: mental foramen, lower lip and chin","Incisive: first premolar, canine, incisors","Cross innervation by the contralateral incisive nerve","Mental loop 3–7 mm, landmark for implants","Incisive canal: extension anterior to the mental foramen, do not confuse"]]
+];
+
+</script>
+<script>
+(function(){
+'use strict';
+const KEY='bio-TG-open-v1';
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let store={ans:{},pts:{}};
+try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&o.ans&&o.pts)store=o}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+const QS=RAW.map((r,i)=>({id:i+1,s:r[0],q:r[1],m:r[2],p:r[3]}));
+const secName=k=>(SECS.find(s=>s.k===k)||{}).n||k;
+const got=q=>(store.pts[q.id]||[]).filter(Boolean).length;
+const seen=q=>Array.isArray(store.pts[q.id]);
+const pct=q=>Math.round(got(q)/q.p.length*100);
+const weakList=()=>QS.filter(q=>seen(q)&&pct(q)<70);
+let scope='all',shuffle=false,S=null,resetAsk=false;
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pool(sc){if(sc==='all')return QS.slice();if(sc==='weak')return weakList();return QS.filter(q=>q.s===sc)}
+
+function home(){
+ S=null;
+ const weak=weakList().length;
+ if(scope==='weak'&&!weak)scope='all';
+ const done=QS.filter(seen).length;
+ const rows=[{k:'all',n:'All sections'}].concat(SECS).map(s=>{
+  const p=pool(s.k),d=p.filter(seen).length;
+  const sum=p.filter(seen).reduce((a,q)=>a+pct(q),0),avg=d?Math.round(sum/d):0;
+  return `<label class="scope"><input type="radio" name="scope" value="${s.k}" ${scope===s.k?'checked':''}><span class="sc-name">${esc(s.n)}</span><span class="sc-meta">${p.length} questions · ${d} answered${d?` · ${avg}% of key points`:''}</span><span class="meter"><i style="width:${Math.round(d/p.length*100)}%"></i></span></label>`;
+ }).join('')+`<label class="scope"><input type="radio" name="scope" value="weak" ${scope==='weak'?'checked':''} ${weak?'':'disabled'}><span class="sc-name">To review</span><span class="sc-meta">${weak?weak+' questions below 70% of key points':'Nothing to review yet'}</span><span class="meter"><i class="low" style="width:${weak?Math.round(weak/QS.length*100):0}%"></i></span></label>`;
+ app.innerHTML=`
+ <p class="eyebrow">Anatomy of Head and Neck · Trigeminal nerve</p>
+ <h1>Trigeminal Nerve Open Questions</h1>
+ <p class="lead">${QS.length} open questions on the slides on the trigeminal nerve: nuclei, roots and ganglion, the ophthalmic, maxillary and mandibular nerves and their branches. You write the answer, then compare it with the model answer and tick the key points you covered.</p>
+ <ol class="steps"><li><b>Write</b><span>Answer in your own words, in English.</span></li><li><b>Compare</b><span>Read the model answer.</span></li><li><b>Tick</b><span>Mark each key point you gave.</span></li></ol>
+ <p class="cap" style="font-size:13px;color:var(--muted)">${done} of ${QS.length} questions answered so far. Your drafts and ticks stay on this device.</p>
+ <p class="sec-title">Scope</p>
+ <div class="scopes">${rows}</div>
+ <label class="opt-line" for="shuf"><input type="checkbox" id="shuf" ${shuffle?'checked':''}>Shuffle the order of the questions</label>
+ <div class="start row between">
+  <button type="button" class="btn" data-a="start">Start</button>
+  ${resetAsk?`<span class="row"><span class="tag">Erase answers and ticks?</span><button type="button" class="btn ghost small" data-a="reset-yes">Erase</button><button type="button" class="btn ghost small" data-a="reset-no">Keep</button></span>`:`<button type="button" class="linkish" data-a="reset">Reset progress</button>`}
+ </div>`;
+}
+
+function start(){
+ const p=pool(scope);if(!p.length)return;
+ S={list:(shuffle?shuf(p):p).map(q=>q.id),i:0,shown:{}};
+ question();
+}
+function cur(){return QS[S.list[S.i]-1]}
+
+function question(){
+ const q=cur(),n=S.list.length,shown=!!S.shown[q.id];
+ if(!Array.isArray(store.pts[q.id])&&shown)store.pts[q.id]=q.p.map(()=>false);
+ const ticks=store.pts[q.id]||[];
+ const g=ticks.filter(Boolean).length;
+ app.innerHTML=`
+ <div class="topbar"><span class="tag"><b>${esc(secName(q.s))}</b></span><span class="tag">Question ${S.i+1} of ${n}</span></div>
+ <div class="bar" aria-hidden="true"><i style="width:${Math.round(S.i/n*100)}%"></i></div>
+ <h2 class="qtext" id="qh">${esc(q.q)}</h2>
+ <label for="ans" class="tag">Your answer</label>
+ <textarea id="ans" aria-describedby="qh" placeholder="Write your answer here before looking at the model answer.">${esc(store.ans[q.id]||'')}</textarea>
+ <p class="hint">Saved on this device as you type.</p>
+ ${shown?`
+ <div class="model"><span class="lab">Model answer</span><p>${esc(q.m)}</p></div>
+ <div class="pts" role="group" aria-label="Key points">${q.p.map((t,i)=>`<label class="pt"><input type="checkbox" data-pt="${i}" ${ticks[i]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>
+ <p class="sc-line" id="scl">${g} of ${q.p.length} key points covered</p>`:''}
+ <div class="foot row between">
+  <span class="row">
+   <button type="button" class="btn ghost" data-a="prev" ${S.i?'':'disabled'}>Previous</button>
+   ${shown?`<button type="button" class="btn" data-a="next">${S.i===n-1?'Finish':'Next question'}</button>`:`<button type="button" class="btn" data-a="show">Show model answer</button>`}
+  </span>
+  <button type="button" class="linkish" data-a="quit">Back to start</button>
+ </div>`;
+}
+
+function results(){
+ const L=S.list.map(id=>QS[id-1]).filter(seen);
+ const tot=L.reduce((a,q)=>a+q.p.length,0),gt=L.reduce((a,q)=>a+got(q),0);
+ const p=tot?Math.round(gt/tot*100):0;
+ const secs=SECS.map(s=>{const l=L.filter(q=>q.s===s.k);if(!l.length)return '';const a=l.reduce((x,q)=>x+got(q),0),b=l.reduce((x,q)=>x+q.p.length,0),r=Math.round(a/b*100);
+  return `<div class="brow"><span>${esc(s.n)}</span><span class="num">${a}/${b} · ${r}%</span><span class="meter"><i class="${r<70?'low':''}" style="width:${r}%"></i></span></div>`}).join('');
+ const weak=L.filter(q=>pct(q)<70);
+ app.innerHTML=`
+ <p class="eyebrow">Session finished</p>
+ <div class="big">${p}<small>%</small></div>
+ <p class="lead">${gt} of ${tot} key points covered across ${L.length} answered question${L.length===1?'':'s'}.</p>
+ <p class="sec-title">By section</p>
+ <div class="breakdown">${secs||'<p class="lead">No question was answered in this session.</p>'}</div>
+ <p class="sec-title">${weak.length?'To review ('+weak.length+')':'Nothing below 70%'}</p>
+ <div class="rev">${weak.map(q=>{const t=store.pts[q.id]||[];return `<div class="item"><p class="q">${esc(q.q)}</p><p class="miss"><b>Missed:</b> ${q.p.filter((_,i)=>!t[i]).map(esc).join(' · ')||'none'}</p><p class="ex">${esc(q.m)}</p></div>`}).join('')}</div>
+ <div class="start row">
+  ${weakList().length?`<button type="button" class="btn" data-a="review">Redo the questions to review</button>`:''}
+  <button type="button" class="btn ghost" data-a="quit">Back to start</button>
+ </div>`;
+}
+
+app.addEventListener('input',e=>{
+ if(e.target.id==='ans'&&S){store.ans[cur().id]=e.target.value;save()}
+});
+app.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.name==='scope'){scope=t.value;return}
+ if(t.id==='shuf'){shuffle=t.checked;return}
+ if(t.dataset&&t.dataset.pt!==undefined&&S){
+  const q=cur();if(!Array.isArray(store.pts[q.id]))store.pts[q.id]=q.p.map(()=>false);
+  store.pts[q.id][+t.dataset.pt]=t.checked;save();
+  const g=got(q);const el=$('#scl');if(el)el.textContent=`${g} of ${q.p.length} key points covered`;
+ }
+});
+app.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a;
+ if(a==='start')start();
+ else if(a==='show'){const q=cur();S.shown[q.id]=true;if(!Array.isArray(store.pts[q.id]))store.pts[q.id]=q.p.map(()=>false);save();question();$('#ans').scrollIntoView&&0}
+ else if(a==='next'){if(S.i===S.list.length-1)results();else{S.i++;question();window.scrollTo(0,0)}}
+ else if(a==='prev'){if(S.i>0){S.i--;question();window.scrollTo(0,0)}}
+ else if(a==='quit')home();
+ else if(a==='review'){scope='weak';start();window.scrollTo(0,0)}
+ else if(a==='reset'){resetAsk=true;home()}
+ else if(a==='reset-no'){resetAsk=false;home()}
+ else if(a==='reset-yes'){store={ans:{},pts:{}};save();resetAsk=false;scope='all';home()}
+});
+home();
+})();
+
+</script>
